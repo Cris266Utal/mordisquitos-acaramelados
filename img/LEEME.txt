@@ -1,0 +1,2 @@
+Guarda aquí las fotos de tus productos y tu logo (PNG o WebP, idealmente con fondo transparente y de unos 400 px).
+Luego, en script.js, agrega img:"nombre.png" al producto, o logo:"img/logo.png" en CONFIG.

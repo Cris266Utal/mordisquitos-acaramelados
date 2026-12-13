@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mordisquitos Acaramelados</title>
+<meta name="description" content="Mordisquitos Acaramelados: golosinas, snacks, bebestibles y repostería por encargo. Arma tu pedido en línea.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🍬%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ut"><div class="wrap"><span>Repostería por encargo, con días de anticipación</span><span>Retiro o despacho coordinado contigo</span></div></div>
+<header class="main">
+<div class="wrap hr">
+<a class="logo" href="#" onclick="return false"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="22" fill="#C2185B"/><path d="M28 50 12 36v28zM72 50l16-14v28z" fill="#F48FB1"/><circle cx="43" cy="43" r="5" fill="#fff" opacity=".5"/></svg><span><span class="brand">Mordisquitos Acaramelados</span><span class="sub">Dulces, bebidas y repostería</span></span></a>
+<label class="search" style="margin:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Busca galletas, alfajores, waffles, bebidas" aria-label="Buscar producto"></label>
+<button class="act" data-a="cart" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg><span id="cnt">0</span>Carro</button>
+</div>
+<nav class="cr" aria-label="Categorías"><div id="chips"></div></nav>
+</header>
+<main>
+<section class="hero"><div class="wrap">
+<div><span class="eb"><i></i>Dulces, bebidas y repostería por encargo</span>
+<h1>Algo dulce para cada antojo</h1>
+<p class="lead">Elige tus golosinas y bebidas, o encarga repostería para el día que la necesites. Arma tu pedido en pocos pasos.</p>
+<div class="row" style="margin:0"><button class="b" data-a="go" style="flex:none">Ver catálogo</button><button class="b b2" data-a="how" style="flex:none">Cómo pedir</button></div>
+<div class="stats"><div><strong id="np">0</strong><span>productos</span></div><div><strong>3 por $1.000</strong><span>en packs seleccionados</span></div><div><strong>Por encargo</strong><span>repostería con fecha de entrega</span></div></div>
+</div>
+<div class="hv" aria-hidden="true"><div class="blob"></div><span style="top:50px;left:60px" data-n="Muffin de chips de chocolate"></span><span style="top:150px;right:40px" data-n="Gomitas"></span><span style="bottom:40px;left:130px" data-n="Gaseosa en lata"></span></div>
+</div></section>
+<div class="wrap">
+<section id="ts"></section>
+<section id="cat"><h2>Catálogo</h2><div id="grid" class="grid"></div></section>
+<section id="how"><h2>Cómo pedir</h2><div class="steps"><div class="g"><b>1</b><h3>Elige tus productos</h3><p class="mu">Golosinas, bebidas y repostería. Algunos productos tienen packs con ahorro.</p></div><div class="g"><b>2</b><h3>Escoge la fecha</h3><p class="mu">La repostería es por encargo: eliges el día de entrega según la anticipación mínima.</p></div><div class="g"><b>3</b><h3>Envía tu pedido</h3><p class="mu">Deja tus datos y te contactamos para coordinar el pago y la entrega.</p></div></div></section>
+</div>
+</main>
+<footer><div class="wrap">Mordisquitos Acaramelados. La repostería muestra sus alérgenos al elegirla. Avance de diseño: los dibujos de los productos, los precios de toppings y los plazos son de ejemplo.</div></footer>
+<div class="ov" id="o1"><div class="g md" id="md"></div></div>
+<div class="ov dr" id="o2"><div class="g dw" id="dw"></div></div>
+<div class="g" id="toast" role="status"></div>
+<script src="script.js" defer></script>
+</body>
+</html>

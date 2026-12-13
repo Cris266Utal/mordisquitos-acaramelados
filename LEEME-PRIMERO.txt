@@ -1,0 +1,26 @@
+MORDISQUITOS ACARAMELADOS: GUÍA RÁPIDA
+
+Esta carpeta es tu sitio web completo. Contiene:
+
+  index.html   La página (la estructura).
+  styles.css   Los colores y el diseño.
+  script.js    Los productos, el carrito y tus datos de contacto.
+  img/         Aquí van las fotos de los productos y tu logo.
+  README.md    Guía más detallada para publicar el sitio.
+
+PASO 1. Ver la página
+  Haz doble clic en index.html. Se abre en tu navegador (Chrome, Opera o Firefox).
+
+PASO 2. Poner tus datos
+  Abre script.js con el Bloc de notas (clic derecho, "Abrir con"). Arriba verás:
+  const CONFIG={whatsapp:"",instagram:"",logo:""};
+  Escribe tu número con código de país y sin signos (ej. 56912345678) y tu usuario de Instagram sin @.
+
+PASO 3. Agregar fotos y logo
+  Guarda las imágenes dentro de la carpeta img. Luego, en script.js, agrega img:"nombre.png" al producto,
+  y en CONFIG escribe logo:"img/logo.png". El ejemplo está en README.md.
+
+PASO 4. Publicar
+  Sigue los pasos de README.md (sección "Publicarla gratis").
+
+Importante: cuando cambies algo, guarda el archivo y recarga la página (F5) para ver el resultado.
