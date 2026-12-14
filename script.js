@@ -77,10 +77,15 @@ else if(p.c=="Jugos")s=box("#F5A623");
 else s=k.includes("cocada")?coco:k.includes("donas")?dn:k.includes("muffin")?mf:k.includes("cakepop")?pop:k.includes("waffle")?wf:k.includes("navidad")?star:bon;
 return `<svg class="a" viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`}
 const pic=p=>p.img?`<img src="img/${p.img}" alt="${p.n}" loading="lazy">`:art(p);
+const CAT_T={Galletas:"Crujientes, ideales para compartir.",Gomitas:"Masticables y de colores, para el antojo de la tarde.",Alfajores:"Suaves y rellenos, el clásico para acompañar el café.",Chocolates:"Para cuando el antojo es de chocolate.",Snacks:"Para picar en cualquier momento.",Energéticas:"Para recargar energía cuando la necesites.",Gaseosas:"El clásico para acompañar tu antojo.",Jugos:"Rico y fácil de llevar a todas partes.",Repostería:"Preparado por encargo, especialmente para ti."};
+function holo(id){const p=P[id],o=p.v||p.w||p.x||p.t=="e";
+const hook=p.k?`Llévate ${p.k[0]} por ${money(p.k[1])}`:p.s?`Disponible solo hasta el ${fmt(T[p.s])}`:p.t=="e"?"Hecho por encargo, solo para ti":"Agrégalo a tu pedido y listo";
+const txt=p.d||(p.n.toLowerCase()=="winergy"?"Barra recubierta de chocolate con leche, con caramelo y maní.":CAT_T[p.c]||"");
+$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="ring"></div><div class="beam"></div><div class="pv">${pic(p)}</div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx">${txt}</p><div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
 let cat="Todas",q="",cart=[],step=0,order=null,cur=null;
 
 function card(p){const o=p.v||p.w||p.x||p.t=="e";
-return `<article class="g card"><div class="em">${pic(p)}</div><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h3>${p.n}</h3>${p.d?`<p class="mu">${p.d}</p>`:""}${p.s?`<p class="mu">Último día para pedir: ${fmt(T[p.s])}</p>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar"}</button></article>`}
+return `<article class="g card"><button class="em" data-a="holo" data-i="${p.id}" aria-label="Ver ${p.n} en grande">${pic(p)}<span class="vz">Ver en grande</span></button><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h3>${p.n}</h3>${p.d?`<p class="mu">${p.d}</p>`:""}${p.s?`<p class="mu">Último día para pedir: ${fmt(T[p.s])}</p>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar"}</button></article>`}
 
 function render(){const L=P.filter(live),S=L.filter(p=>p.s),cats=["Todas",...new Set(L.map(p=>p.c))],list=L.filter(p=>(cat=="Todas"||p.c==cat)&&p.n.toLowerCase().includes(q));
 $("#ts").innerHTML=S.length?`<h2>De temporada</h2><div class="grid">${S.map(card).join("")}</div>`:"";
@@ -129,8 +134,10 @@ const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,i=+t.datas
 if(a=="cat"){cat=t.dataset.c;render()}
 else if(a=="go")$("#cat").scrollIntoView();
 else if(a=="how")$("#how").scrollIntoView();
-else if(a=="open")open(i);
-else if(a=="add")add({id:i,q:1,xs:[]});
+else if(a=="open"){hide("#o3");open(i)}
+else if(a=="holo")holo(i);
+else if(a=="x3")hide("#o3");
+else if(a=="add"){add({id:i,q:1,xs:[]});hide("#o3")}
 else if(a=="x1")hide("#o1");
 else if(a=="x2")hide("#o2");
 else if(a=="addm"){const p=cur;let d;
@@ -147,7 +154,11 @@ else if(a=="copy"){navigator.clipboard?navigator.clipboard.writeText(order.txt).
 else if(a=="done"){step=0;hide("#o2")}});
 document.addEventListener("input",e=>{if(e.target.id=="q"){q=e.target.value.toLowerCase().trim();render()}if(e.target.closest("#md"))upd()});
 document.addEventListener("change",e=>{if(e.target.closest("#md"))upd()});
-document.addEventListener("keydown",e=>{if(e.key=="Escape"){hide("#o1");hide("#o2")}});
-document.querySelectorAll(".hv span").forEach(s=>s.innerHTML=art(P.find(p=>p.n==s.dataset.n)));
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){hide("#o1");hide("#o2");hide("#o3")}});
+(function(){const hv=document.getElementById("hv"),l3=document.getElementById("l3");if(!hv||!l3)return;
+const ck=l3.querySelector(".ck");[15,12,9,6,3].forEach(z=>{const i=ck.cloneNode();i.className="ex";i.alt="";i.style.transform=`translateZ(${-z}px)`;l3.insertBefore(i,ck)});
+const set=(rx,ry,mx,my)=>{l3.style.setProperty("--rx",rx+"deg");l3.style.setProperty("--ry",ry+"deg");l3.style.setProperty("--mx",mx+"%");l3.style.setProperty("--my",my+"%")};
+hv.addEventListener("pointermove",e=>{const r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;set(((.5-y)*18).toFixed(1),((x-.5)*22).toFixed(1),(x*100).toFixed(0),(y*100).toFixed(0))});
+hv.addEventListener("pointerleave",()=>["--rx","--ry","--mx","--my"].forEach(k=>l3.style.removeProperty(k)))})();
 if(CONFIG.logo){const lg=document.querySelector(".logo svg");if(lg)lg.outerHTML=`<img src="${CONFIG.logo}" alt="Logo de Mordisquitos Acaramelados">`}
 render();
