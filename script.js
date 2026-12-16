@@ -2,7 +2,11 @@
 // whatsapp: número con código de país y sin signos (ej. "56912345678")
 // instagram: usuario sin @ (ej. "mordisquitos.acaramelados")
 // logo: ruta de tu logo dentro de la carpeta img (ej. "img/logo.png")
-const CONFIG={whatsapp:"",instagram:"",logo:""};
+const CONFIG={whatsapp:"",instagram:"",logo:"",
+// musica: pega el enlace de tu lista (Compartir > Copiar enlace). Deja "" las plataformas que no uses.
+musica:{spotify:"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",apple:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",youtube:"",
+// portadas (opcional): ruta de una imagen en img/ para tomar los colores, ej. "img/portada.jpg"
+portadas:{spotify:"",apple:"",youtube:""}}};
 
 const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString("es-CL"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T={Navidad:"2026-12-22",Halloween:"2026-10-31"},LEAD=2;
@@ -14,23 +18,26 @@ const P=[
 ["Carioca y Serranitas","Galletas",350,"i","🍪"],
 ["Gomitas","Gomitas",300,"i","🍬",{v:["Flippys","Amberries","Loops"],vl:"Tipo"}],
 ["Alfajor Panchito","Alfajores",350,"i","🥮",{k:[3,1000]}],
-["Alfajor Alfi","Alfajores",350,"i","🥮"],
+["Alfajor Alfi","Alfajores",350,"i","🥮",{img:"alfi.webp"}],
 ["Winergy","Chocolates",750,"i","🍫"],
-["Capri almendra","Chocolates",500,"i","🍫"],
-["Chocman","Chocolates",350,"i","🍫"],
+["Capri almendra","Chocolates",500,"i","🍫",{img:"capri.webp"}],
+["Chocman","Chocolates",350,"i","🍫",{img:"chocman.webp"}],
 ["Tres Negritos","Chocolates",350,"i","🍫",{k:[3,1000]}],
 ["Ricolate","Chocolates",400,"i","🍫"],
 ["Golpe","Chocolates",350,"i","🍫"],
 ["Suflitos de papa y queso","Snacks",400,"i","🥨"],
 ["Pingüinos","Snacks",650,"i","🧁"],
 ["Score 473 ml","Energéticas",1100,"i","⚡"],
-["Monster Blanca (Ultra)","Energéticas",1850,"i","⚡"],
+["Monster Blanca (Ultra)","Energéticas",1850,"i","⚡",{img:"monster-blanca.webp"}],
 ["Monster tradicional","Energéticas",1850,"i","⚡"],
 ["Monster Aussie Lemonade","Energéticas",1900,"i","⚡"],
-["Gaseosa en lata","Gaseosas",1000,"i","🥤",{v:["Sprite","Coca-Cola","Coca-Cola Zero"],vl:"Sabor"}],
-["Inca Kola en lata","Gaseosas",1200,"i","🥤"],
-["Bilz en lata","Gaseosas",1100,"i","🥤"],
-["Gaseosa 591 ml","Gaseosas",1200,"i","🥤",{v:["Coca-Cola","Sprite","Pap"],vl:"Sabor"}],
+["Sprite en lata","Gaseosas",1000,"i","🥤",{img:"sprite.webp"}],
+["Coca-Cola en lata","Gaseosas",1000,"i","🥤",{img:"coca-cola.webp"}],
+["Coca-Cola Zero en lata","Gaseosas",1000,"i","🥤",{img:"coca-cola-zero.webp"}],
+["Inca Kola en lata","Gaseosas",1200,"i","🥤",{img:"inca-kola.webp"}],
+["Bilz en lata","Gaseosas",1100,"i","🥤",{img:"bilz.webp"}],
+["Pap 591 ml","Gaseosas",1200,"i","🥤",{img:"pap.webp"}],
+["Coca-Cola o Sprite 591 ml","Gaseosas",1200,"i","🥤",{v:["Coca-Cola","Sprite"],vl:"Sabor"}],
 ["Jugo Watt’s en caja","Jugos",450,"i","🧃",{v:["Manzana","Piña","Durazno"],vl:"Sabor"}],
 ["Cocadas","Repostería",400,"e","🥥",{k:[3,1000]}],
 ["Minidonas","Repostería",250,"e","🍩"],
@@ -43,7 +50,7 @@ const P=[
 ["Bombones mágicos","Repostería",1000,"e","👻",{s:"Halloween",v:["Fantasma","Calabaza","Gorro de bruja"],vl:"Forma",w:["Oreo","Bon o Bon","Manjar-nuez"],wl:"Relleno",a:"El relleno de manjar-nuez contiene frutos secos."}],
 ["Galletas de Halloween","Repostería",1000,"e","🎃",{s:"Halloween",v:["Calabaza","Fantasma"],vl:"Diseño"}],
 ["Gomitas de ojos","Gomitas",200,"i","👀",{s:"Halloween"}],
-["Fanta de Halloween","Gaseosas",1000,"i","🎃",{s:"Halloween"}]
+["Fanta de Halloween","Gaseosas",1000,"i","🎃",{s:"Halloween",img:"fanta-halloween.webp"}]
 ].map((a,i)=>({id:i,n:a[0],c:a[1],p:a[2],t:a[3],e:a[4],...(a[5]||{})}));
 const live=p=>!p.s||T[p.s]>=today;
 const calc=(p,q,x)=>(p.k?Math.floor(q/p.k[0])*p.k[1]+(q%p.k[0])*p.p:q*p.p)+q*x*(p.x||0);
@@ -81,11 +88,11 @@ const CAT_T={Galletas:"Crujientes, ideales para compartir.",Gomitas:"Masticables
 function holo(id){const p=P[id],o=p.v||p.w||p.x||p.t=="e";
 const hook=p.k?`Llévate ${p.k[0]} por ${money(p.k[1])}`:p.s?`Disponible solo hasta el ${fmt(T[p.s])}`:p.t=="e"?"Hecho por encargo, solo para ti":"Agrégalo a tu pedido y listo";
 const txt=p.d||(p.n.toLowerCase()=="winergy"?"Barra recubierta de chocolate con leche, con caramelo y maní.":CAT_T[p.c]||"");
-$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="ring"></div><div class="beam"></div><div class="pv">${pic(p)}</div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx">${txt}</p><div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
+$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="gw"></div><div class="beam"></div><div class="rays"></div>${[12,26,38,52,64,76,88].map((l,i)=>`<i class="pt" style="left:${l}%;animation-delay:${(i*.55).toFixed(2)}s;animation-duration:${3+i%3}s"></i>`).join("")}<div class="or o1"></div><div class="or o2"></div><div class="pv${p.img?" ph":""}">${pic(p)}<div class="sc"></div></div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx">${txt}</p><div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
 let cat="Todas",q="",cart=[],step=0,order=null,cur=null;
 
 function card(p){const o=p.v||p.w||p.x||p.t=="e";
-return `<article class="g card"><button class="em" data-a="holo" data-i="${p.id}" aria-label="Ver ${p.n} en grande">${pic(p)}<span class="vz">Ver en grande</span></button><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h3>${p.n}</h3>${p.d?`<p class="mu">${p.d}</p>`:""}${p.s?`<p class="mu">Último día para pedir: ${fmt(T[p.s])}</p>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar"}</button></article>`}
+return `<article class="g card"><button class="em${p.img?" ph":""}" data-a="holo" data-i="${p.id}" aria-label="Ver ${p.n} en grande">${pic(p)}<span class="vz">Ver en grande</span></button><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h3>${p.n}</h3>${p.d?`<p class="mu">${p.d}</p>`:""}${p.s?`<p class="mu">Último día para pedir: ${fmt(T[p.s])}</p>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar"}</button></article>`}
 
 function render(){const L=P.filter(live),S=L.filter(p=>p.s),cats=["Todas",...new Set(L.map(p=>p.c))],list=L.filter(p=>(cat=="Todas"||p.c==cat)&&p.n.toLowerCase().includes(q));
 $("#ts").innerHTML=S.length?`<h2>De temporada</h2><div class="grid">${S.map(card).join("")}</div>`:"";
@@ -137,6 +144,8 @@ else if(a=="how")$("#how").scrollIntoView();
 else if(a=="open"){hide("#o3");open(i)}
 else if(a=="holo")holo(i);
 else if(a=="x3")hide("#o3");
+else if(a=="music")show("#o4");
+else if(a=="x4")hide("#o4");
 else if(a=="add"){add({id:i,q:1,xs:[]});hide("#o3")}
 else if(a=="x1")hide("#o1");
 else if(a=="x2")hide("#o2");
@@ -154,11 +163,50 @@ else if(a=="copy"){navigator.clipboard?navigator.clipboard.writeText(order.txt).
 else if(a=="done"){step=0;hide("#o2")}});
 document.addEventListener("input",e=>{if(e.target.id=="q"){q=e.target.value.toLowerCase().trim();render()}if(e.target.closest("#md"))upd()});
 document.addEventListener("change",e=>{if(e.target.closest("#md"))upd()});
-document.addEventListener("keydown",e=>{if(e.key=="Escape"){hide("#o1");hide("#o2");hide("#o3")}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){hide("#o1");hide("#o2");hide("#o3");hide("#o4")}});
 (function(){const hv=document.getElementById("hv"),l3=document.getElementById("l3");if(!hv||!l3)return;
 const ck=l3.querySelector(".ck");[15,12,9,6,3].forEach(z=>{const i=ck.cloneNode();i.className="ex";i.alt="";i.style.transform=`translateZ(${-z}px)`;l3.insertBefore(i,ck)});
 const set=(rx,ry,mx,my)=>{l3.style.setProperty("--rx",rx+"deg");l3.style.setProperty("--ry",ry+"deg");l3.style.setProperty("--mx",mx+"%");l3.style.setProperty("--my",my+"%")};
 hv.addEventListener("pointermove",e=>{const r=hv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;set(((.5-y)*18).toFixed(1),((x-.5)*22).toFixed(1),(x*100).toFixed(0),(y*100).toFixed(0))});
 hv.addEventListener("pointerleave",()=>["--rx","--ry","--mx","--my"].forEach(k=>l3.style.removeProperty(k)))})();
 if(CONFIG.logo){const lg=document.querySelector(".logo svg");if(lg)lg.outerHTML=`<img src="${CONFIG.logo}" alt="Logo de Mordisquitos Acaramelados">`}
+const $$=id=>document.getElementById(id);
+function hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return[0,0,l];const s=d/(1-Math.abs(2*l-1));const h=M==r?((g-b)/d)%6:M==g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s,l]}
+function paletaDe(d){const B={};for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const[h,s,l]=hsl(d[i],d[i+1],d[i+2]);if(s<.25||l<.18||l>.88)continue;const k=Math.round(h/24)%15,o=B[k]||(B[k]={w:0,x:0,y:0,s:0}),w=s*(1-Math.abs(2*l-1));o.w+=w;o.x+=Math.cos(h*Math.PI/180)*w;o.y+=Math.sin(h*Math.PI/180)*w;o.s+=s*w}
+const t=Object.values(B).sort((a,b)=>b.w-a.w)[0];return t?{h:(Math.atan2(t.y,t.x)*180/Math.PI+360)%360,s:Math.min(.85,Math.max(.5,t.s/t.w))}:null}
+function aplicarTema(p){const r=document.documentElement.style;if(!p){["--ac","--sf","--btn","--ut","--bg"].forEach(k=>r.removeProperty(k));return}
+const H=Math.round(p.h),S=Math.round(p.s*100);r.setProperty("--ac",`hsl(${H} ${S}% 36%)`);r.setProperty("--sf",`hsl(${H} 80% 94%)`);r.setProperty("--btn",`hsl(${H} 45% 22%)`);r.setProperty("--ut",`hsl(${H} 45% 20%)`);r.setProperty("--bg",`hsl(${H} 70% 97%)`)}
+async function portada(k,u,M){const pm=(M.portadas||{})[k];if(pm)return pm;
+try{if(k=="spotify"){const r=await fetch("https://open.spotify.com/oembed?url="+encodeURIComponent(u));return(await r.json()).thumbnail_url}
+if(k=="youtube"){const m=u.match(/[?&]v=([\w-]{11})/);if(m)return`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(u));return(await r.json()).thumbnail_url}}catch(e){}return null}
+function colorear(src){return new Promise(ok=>{if(!src)return ok(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=40;const x=c.getContext("2d");x.drawImage(im,0,0,40,40);ok(paletaDe(x.getImageData(0,0,40,40).data))}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
+function musica(){const M=CONFIG.musica||{},mb=$$("mbtn"),
+S=[["spotify","Spotify"],["apple","Apple Music"],["youtube","YouTube Music"]];
+if(!S.some(([k])=>M[k])){mb.style.display="none";return}
+const N=Object.fromEntries(S),
+emb={
+spotify:u=>{const m=u.match(/spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist)\/([A-Za-z0-9]+)/);return m?[`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,m[1]=="track"?152:352]:null},
+apple:u=>/^https:\/\/music\.apple\.com\//.test(u)?[u.replace("//music.apple.com","//embed.music.apple.com"),450]:null,
+youtube:u=>{let m=u.match(/[?&]list=([\w-]+)/);if(m)return[`https://www.youtube.com/embed/videoseries?list=${m[1]}`,360];m=u.match(/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})/);return m?[`https://www.youtube.com/embed/${m[1]||m[2]}`,360]:null}},
+nota={spotify:"Para escuchar las canciones completas, inicia sesión en Spotify en este navegador; si no, escucharás fragmentos.",apple:"Para escuchar las canciones completas, inicia sesión en Apple Music en este navegador; si no, escucharás fragmentos.",youtube:"Se reproduce con YouTube y puede incluir anuncios."},
+L={spotify:"https://accounts.spotify.com/es/login",apple:"https://music.apple.com/",youtube:"https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fmusic.youtube.com%2F"};
+const tabs=$$("mtabs"),fr=$$("mframe"),nt=$$("mnota"),tm=$$("mtem"),pal=$$("mpal"),ln=$$("mlink");let act=null;const U={...M};
+async function tema(){if(!act)return;if(!pal.checked){aplicarTema(null);tm.textContent="";return}
+const k=act,p=await colorear(await portada(k,U[k],M));if(k!=act||!pal.checked)return;aplicarTema(p);
+tm.textContent=p?"Los colores de la tienda se tomaron de la portada de la lista.":"No pudimos leer la portada, así que se mantienen los colores de la tienda."}
+function cargar(k,url){tabs.querySelectorAll(".ch").forEach(x=>x.classList.toggle("on",x.dataset.k==k));act=k;
+if(!url){fr.innerHTML=`<p class="mu vac">Pronto tendremos nuestra lista de ${N[k]}.</p>`;nt.textContent="";tm.textContent="";return}
+const r=/^https:\/\//.test(url)?emb[k](url):null;
+if(!r){fr.innerHTML='<p class="mu vac">No pudimos cargar ese enlace. Revisa que sea una lista pública y vuelve a intentar.</p>';nt.textContent="";return}
+U[k]=url;fr.innerHTML=`<iframe src="${r[0]}" height="${r[1]}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Reproductor de ${N[k]}"></iframe>`;
+nt.innerHTML=nota[k]+` <a href="${esc(url)}" target="_blank" rel="noopener">Abrir en ${N[k]}</a>`;mb.classList.add("on");tema()}
+tabs.innerHTML=S.map(([k,n])=>`<button class="ch" data-k="${k}">${n}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)cargar(b.dataset.k,M[b.dataset.k])});
+$$("mw").addEventListener("click",e=>{const b=e.target.closest("[data-ml]");if(!b)return;const a=b.dataset.ml;
+if(a=="go"){const v=ln.value.trim(),k=/spotify\.com/.test(v)?"spotify":/music\.apple\.com/.test(v)?"apple":/youtu(\.be|be\.com)/.test(v)?"youtube":null;if(!k){toast("Pega un enlace de Spotify, Apple Music o YouTube");return}cargar(k,v);return}
+if(!act){toast("Elige primero una plataforma");return}
+if(a=="login")window.open(L[act],"_blank","noopener,width=500,height=720");
+else if(a=="reload"){const f=fr.querySelector("iframe");if(f){const s=f.src;f.src="about:blank";setTimeout(()=>{f.src=s},60)}}});
+pal.addEventListener("change",tema)}
+musica();
 render();

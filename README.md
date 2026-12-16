@@ -44,3 +44,12 @@ Los productos sin foto muestran un dibujo.
 
 ## Qué no incluye
 No tiene panel de administración ni pagos en línea. Para cambiar productos o precios se edita `script.js` y se vuelve a subir. Los pedidos llegan por WhatsApp o Instagram.
+
+## Música en la página
+Junto al carrito hay un botón "Música". Al tocarlo se abre un panel para elegir Spotify, Apple Music o YouTube Music, con el reproductor dentro de la página. La música sigue sonando aunque cierres el panel.
+- **Iniciar sesión:** abre la página oficial de la plataforma. Después de entrar, el visitante toca "Ya inicié sesión: recargar" para oír las canciones completas. Safari y Firefox suelen bloquear que el reproductor reconozca la sesión; en Chrome, Edge u Opera funciona mejor.
+- **Tu propia lista:** el visitante puede pegar el enlace público de su lista y escucharla en el panel.
+- **Listas de la tienda:** en `CONFIG.musica` (arriba de `script.js`) pega el enlace de tu lista de cada plataforma ("Compartir", "Copiar enlace"). Las tres pestañas aparecen siempre; las que no tengan enlace muestran "Pronto tendremos nuestra lista".
+- **Colores según la portada:** se toman de la portada de la lista (automático en Spotify; en YouTube si el enlace es de un video). Para otra plataforma, guarda una imagen en `img/` y escribe su ruta en `CONFIG.musica.portadas`. La página no sigue la canción que va sonando ni su ritmo.
+
+**Por qué no se conecta la biblioteca personal de cada visitante:** eso exige registrar una aplicación con cada plataforma, y hoy Spotify limita las aplicaciones nuevas a 5 usuarios y pide que quien las crea tenga Premium. Apple Music requiere una cuenta de desarrollador de pago. La página nunca recibe correos ni contraseñas: el inicio de sesión lo maneja cada plataforma.
