@@ -5,8 +5,6 @@
 const CONFIG={whatsapp:"",instagram:"",logo:"",
 // musica: pega el enlace de tu lista (Compartir > Copiar enlace). Deja "" las plataformas que no uses.
 musica:{spotify:"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",apple:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",youtube:"https://www.youtube.com/playlist?list=RDCLAK5uy_nlmZAEsjgUqCKMcVcmxci_8v8AIZ5qfwA",
-// portadas (opcional): ruta de una imagen en img/ para tomar los colores, ej. "img/portada.jpg"
-portadas:{spotify:"",apple:"",youtube:""},
 // titulo: cómo se llaman las listas de la tienda en el panel
 titulo:"Éxitos del día"}};
 
@@ -178,17 +176,10 @@ hv.addEventListener("pointermove",e=>{const r=hv.getBoundingClientRect(),x=(e.cl
 hv.addEventListener("pointerleave",()=>["--rx","--ry","--mx","--my"].forEach(k=>l3.style.removeProperty(k)))})();
 if(CONFIG.logo){const lg=document.querySelector(".logo svg");if(lg)lg.outerHTML=`<img src="${CONFIG.logo}" alt="Logo de Mordisquitos Acaramelados">`}
 const $$=id=>document.getElementById(id);
-function hsl(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return[0,0,l];const s=d/(1-Math.abs(2*l-1));const h=M==r?((g-b)/d)%6:M==g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s,l]}
-function paletaDe(d){const B={};for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;const[h,s,l]=hsl(d[i],d[i+1],d[i+2]);if(s<.25||l<.18||l>.88)continue;const k=Math.round(h/24)%15,o=B[k]||(B[k]={w:0,x:0,y:0,s:0}),w=s*(1-Math.abs(2*l-1));o.w+=w;o.x+=Math.cos(h*Math.PI/180)*w;o.y+=Math.sin(h*Math.PI/180)*w;o.s+=s*w}
-const t=Object.values(B).sort((a,b)=>b.w-a.w)[0];return t?{h:(Math.atan2(t.y,t.x)*180/Math.PI+360)%360,s:Math.min(.85,Math.max(.5,t.s/t.w))}:null}
+// Colores de marca de cada plataforma: h = tono (0-360), s = saturación (0-1), l = luminosidad del color de acento (%)
+const MARCA={spotify:{h:141,s:.75,l:28},apple:{h:340,s:.85,l:38},youtube:{h:350,s:.9,l:38}};
 function aplicarTema(p){const r=document.documentElement.style;if(!p){["--ac","--sf","--btn","--ut","--bg"].forEach(k=>r.removeProperty(k));return}
-const H=Math.round(p.h),S=Math.round(p.s*100);r.setProperty("--ac",`hsl(${H} ${S}% 36%)`);r.setProperty("--sf",`hsl(${H} 80% 94%)`);r.setProperty("--btn",`hsl(${H} 45% 22%)`);r.setProperty("--ut",`hsl(${H} 45% 20%)`);r.setProperty("--bg",`hsl(${H} 70% 97%)`)}
-async function portada(k,u,M){const pm=(M.portadas||{})[k];if(pm&&u===M[k])return pm;
-try{if(k=="spotify"){const r=await fetch("https://open.spotify.com/oembed?url="+encodeURIComponent(u));return(await r.json()).thumbnail_url}
-if(k=="youtube"){const m=u.match(/[?&]v=([\w-]{11})/);if(m)return`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(u));return(await r.json()).thumbnail_url}
-if(k=="apple"){const m=u.match(/[?&]i=(\d+)/)||u.match(/\/(?:album|song)\/[^/]*\/(\d+)/);if(m){const r=await fetch("https://itunes.apple.com/lookup?id="+m[1]),a=(await r.json()).results[0];return a&&a.artworkUrl100?a.artworkUrl100.replace("100x100","600x600"):null}}}catch(e){}return null}
-function semilla(u){const id=(u.match(/[?&](?:list|v)=([\w-]+)/)||u.split("?")[0].match(/([\w.-]+)\/?$/)||[u,u])[1];let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return{h:h%360,s:.62}}
-function colorear(src){return new Promise(ok=>{if(!src)return ok(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=40;const x=c.getContext("2d");x.drawImage(im,0,0,40,40);ok(paletaDe(x.getImageData(0,0,40,40).data))}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
+const H=Math.round(p.h),S=Math.round(p.s*100),L=p.l||36;r.setProperty("--ac",`hsl(${H} ${S}% ${L}%)`);r.setProperty("--sf",`hsl(${H} 80% 94%)`);r.setProperty("--btn",`hsl(${H} 45% 22%)`);r.setProperty("--ut",`hsl(${H} 45% 20%)`);r.setProperty("--bg",`hsl(${H} 70% 97%)`)}
 function musica(){const M=CONFIG.musica||{},mb=$$("mbtn"),
 S=[["spotify","Spotify"],["apple","Apple Music"],["youtube","YouTube Music"]];
 if(!S.some(([k])=>M[k])){mb.style.display="none";return}
@@ -197,16 +188,16 @@ emb={
 spotify:u=>{const m=u.match(spRe);return m?[`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,m[1]=="track"?152:352]:null},
 apple:u=>/^https:\/\/music\.apple\.com\//.test(u)?[u.replace("//music.apple.com","//embed.music.apple.com"),/[?&]i=\d+|\/song\//.test(u)?175:450]:null,
 youtube:u=>{let m=u.match(/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})/);if(m)return[`https://www.youtube.com/embed/${m[1]||m[2]}`,360];m=u.match(/[?&]list=([\w-]+)/);return m?[`https://www.youtube.com/embed/videoseries?list=${m[1]}`,360]:null}},
-nota={spotify:"Con tu sesión iniciada en Spotify en este navegador oyes las canciones completas; si no, escucharás fragmentos.",apple:"Con tu sesión iniciada en Apple Music en este navegador oyes las canciones completas; si no, escucharás fragmentos. Apple no avisa si hay música sonando, así que el ícono se anima mientras el reproductor esté cargado.",youtube:"Se reproduce con YouTube y puede incluir anuncios."},
+nota={spotify:"",apple:"Apple no avisa si hay música sonando, así que el ícono se anima mientras el reproductor esté cargado.",youtube:"Se reproduce con YouTube y puede incluir anuncios."},
+AV={spotify:"Inicia sesión en Spotify, en este mismo navegador, para oír las canciones completas. Sin sesión oirás solo fragmentos.",apple:"Inicia sesión en Apple Music, en este mismo navegador, y ten una suscripción activa para oír las canciones completas. Sin eso oirás solo fragmentos.",youtube:"YouTube Music suena completo sin iniciar sesión, a veces con anuncios."},
 B={spotify:"https://open.spotify.com/search",apple:"https://music.apple.com/us/search",youtube:"https://music.youtube.com/search"};
 const tabs=$$("mtabs"),fr=$$("mframe"),nt=$$("mnota"),tm=$$("mtem"),pal=$$("mpal"),ln=$$("mlink");let act=null,seq=0,SPI=null;const U={...M};
 const setPlay=v=>mb.classList.toggle("on",!!v);
 const spotApi=()=>new Promise(ok=>{if(SPI)return ok(SPI);window.onSpotifyIframeApiReady=a=>{SPI=a;ok(a)};const s=document.createElement("script");s.src="https://open.spotify.com/embed/iframe-api/v1";s.async=true;s.onerror=()=>ok(null);document.head.appendChild(s);setTimeout(()=>ok(SPI),6000)});
 const ytApi=()=>new Promise(ok=>{if(window.YT&&window.YT.Player)return ok(true);window.onYouTubeIframeAPIReady=()=>ok(true);const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;s.onerror=()=>ok(false);document.head.appendChild(s);setTimeout(()=>ok(!!(window.YT&&window.YT.Player)),6000)});
-async function tema(){if(!act)return;if(!pal.checked){aplicarTema(null);tm.textContent="";return}
-const k=act,p0=await colorear(await portada(k,U[k],M));if(k!=act||!pal.checked)return;aplicarTema(p0||semilla(U[k]));
-tm.textContent=p0?"Los colores de la tienda se tomaron de la portada de esta lista.":"No pudimos leer la portada de esta lista, así que la tienda usa un color propio para ella."}
-async function cargar(k,url){const my=++seq;tabs.querySelectorAll(".ch").forEach(x=>x.classList.toggle("on",x.dataset.k==k));act=k;setPlay(false);
+function tema(){if(!act)return;if(!pal.checked){aplicarTema(null);tm.textContent="";return}
+aplicarTema(MARCA[act]);tm.textContent="Los colores de la tienda siguen el color de "+N[act]+"."}
+async function cargar(k,url){const my=++seq;tabs.querySelectorAll(".ch").forEach(x=>x.classList.toggle("on",x.dataset.k==k));act=k;setPlay(false);$$("mav").textContent=AV[k];
 if(!url){fr.innerHTML=`<p class="mu vac">Pronto tendremos nuestra lista de ${N[k]}.</p>`;nt.textContent="";tm.textContent="";return}
 const r=/^https:\/\//.test(url)?emb[k](url):null;
 if(!r){fr.innerHTML='<p class="mu vac">No pudimos cargar ese enlace. Revisa que sea de una lista, un álbum o una canción de Spotify, Apple Music o YouTube. Los enlaces cortos (spotify.link) no funcionan: usa «Compartir» y copia el enlace completo.</p>';nt.textContent="";return}
@@ -219,7 +210,8 @@ a.createController(host,{uri:`spotify:${m[1]}:${m[2]}`,width:"100%",height:r[1]}
 else if(k=="youtube"){const ok=await ytApi();if(my!=seq)return;const l=url.match(/[?&]list=([\w-]+)/),v=url.match(/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})/);if(!ok||!(l||v))return plain();
 new window.YT.Player(host,{width:"100%",height:r[1],...(v?{videoId:v[1]||v[2]}:{playerVars:{listType:"playlist",list:l[1]}}),events:{onStateChange:e=>{if(my==seq)setPlay(e.data===1)}}})}
 else plain()}catch(e){plain()}}
-tabs.innerHTML=S.map(([k,n])=>`<button class="ch" data-k="${k}">${n}</button>`).join("");
+const LG={spotify:"logo-spotify",apple:"logo-apple-music",youtube:"logo-youtube-music"};
+tabs.innerHTML=S.map(([k,n])=>`<button class="ch pl" data-k="${k}"><img src="img/${LG[k]}.webp" alt="" width="24" height="24">${n}</button>`).join("");
 tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)cargar(b.dataset.k,M[b.dataset.k])});
 $$("mw").addEventListener("click",e=>{const b=e.target.closest("[data-ml]");if(!b)return;const a=b.dataset.ml;
 if(a=="go"){ir();return}

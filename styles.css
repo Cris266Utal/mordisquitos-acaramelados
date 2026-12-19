@@ -219,3 +219,11 @@ body,header.main,.ut,.b,.ch,.eb,.pr,.tot,.em{transition:background-color .9s,col
 .tmpb{display:flex;flex-wrap:wrap;gap:10px;margin:-4px 0 16px}
 .tmpb .tmp{font-size:15px;padding:5px 15px 5px 9px}
 .tmpb .tmp svg{width:26px;height:26px}
+
+/* ===== Logos de las plataformas de música ===== */
+.ch.pl{align-items:center;gap:8px;padding:6px 16px 6px 8px}
+.ch.pl img{width:24px;height:24px;border-radius:50%;display:block;flex:none}
+
+/* ===== Aviso de sesión en el panel de música ===== */
+.aviso{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--sf);border:1px solid var(--ac);color:var(--hd);font-size:13.5px;font-weight:600;line-height:1.4}
+.aviso svg{width:20px;height:20px;flex:none;color:var(--ac);margin-top:1px}
