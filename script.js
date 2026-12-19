@@ -4,9 +4,11 @@
 // logo: ruta de tu logo dentro de la carpeta img (ej. "img/logo.png")
 const CONFIG={whatsapp:"",instagram:"",logo:"",
 // musica: pega el enlace de tu lista (Compartir > Copiar enlace). Deja "" las plataformas que no uses.
-musica:{spotify:"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",apple:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",youtube:"",
+musica:{spotify:"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",apple:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",youtube:"https://www.youtube.com/playlist?list=RDCLAK5uy_nlmZAEsjgUqCKMcVcmxci_8v8AIZ5qfwA",
 // portadas (opcional): ruta de una imagen en img/ para tomar los colores, ej. "img/portada.jpg"
-portadas:{spotify:"",apple:"",youtube:""}}};
+portadas:{spotify:"",apple:"",youtube:""},
+// titulo: cómo se llaman las listas de la tienda en el panel
+titulo:"Éxitos del día"}};
 
 const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString("es-CL"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const T={Navidad:"2026-12-22",Halloween:"2026-10-31"},LEAD=2;
@@ -88,14 +90,19 @@ const CAT_T={Galletas:"Crujientes, ideales para compartir.",Gomitas:"Masticables
 function holo(id){const p=P[id],o=p.v||p.w||p.x||p.t=="e";
 const hook=p.k?`Llévate ${p.k[0]} por ${money(p.k[1])}`:p.s?`Disponible solo hasta el ${fmt(T[p.s])}`:p.t=="e"?"Hecho por encargo, solo para ti":"Agrégalo a tu pedido y listo";
 const txt=p.d||(p.n.toLowerCase()=="winergy"?"Barra recubierta de chocolate con leche, con caramelo y maní.":CAT_T[p.c]||"");
-$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="gw"></div><div class="beam"></div><div class="rays"></div>${[12,26,38,52,64,76,88].map((l,i)=>`<i class="pt" style="left:${l}%;animation-delay:${(i*.55).toFixed(2)}s;animation-duration:${3+i%3}s"></i>`).join("")}<div class="or o1"></div><div class="or o2"></div><div class="pv${p.img?" ph":""}">${pic(p)}<div class="sc"></div></div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx">${txt}</p><div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
+$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="gw"></div><div class="beam"></div><div class="rays"></div>${[12,26,38,52,64,76,88].map((l,i)=>`<i class="pt" style="left:${l}%;animation-delay:${(i*.55).toFixed(2)}s;animation-duration:${3+i%3}s"></i>`).join("")}<div class="or o1"></div><div class="or o2"></div><div class="pv${p.img?" ph":""}">${pic(p)}<div class="sc"></div></div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?temp(p.s):""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx">${txt}</p><div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
+const TEMP={
+Navidad:{c:"tn",i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L17 10H7z" fill="#2F9E4F"/><path d="M12 7.5L19 15.5H5z" fill="#2F9E4F"/><path d="M12 11L21 20H3z" fill="#27853F"/><rect x="10.6" y="19.6" width="2.8" height="3.2" fill="#8B5A2B"/><path d="M12 .6l1 2 2.2.3-1.6 1.5.4 2.1-2-1.1-2 1.1.4-2.1L8.8 2.9l2.2-.3z" fill="#FFD25A"/><circle cx="10.2" cy="13.2" r="1.3" fill="#C8102E"/><circle cx="14.6" cy="15.6" r="1.3" fill="#E3B23C"/><circle cx="8.6" cy="18" r="1.3" fill="#E3B23C"/><circle cx="15.6" cy="18.4" r="1.3" fill="#C8102E"/><circle cx="12.2" cy="9.4" r=".9" fill="#FFF3D6"/></svg>'},
+Halloween:{c:"th",i:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="9" ry="7" fill="#F28C28"/><path d="M9.5 7.5q-2.5 6.5 0 13M14.5 7.5q2.5 6.5 0 13" fill="none" stroke="#C9650F" stroke-width="1.2"/><rect x="11" y="4" width="2.4" height="4" rx="1" fill="#3F7A2A"/></svg>'},
+def:{c:"td",i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z" fill="#FFE9A8"/></svg>'}};
+function temp(n){const T=TEMP[n]||TEMP.def;return `<span class="tmp ${T.c}" role="img" aria-label="Temporada: ${esc(n)}">${T.i}<b>${esc(n)}</b></span>`}
 let cat="Todas",q="",cart=[],step=0,order=null,cur=null;
 
 function card(p){const o=p.v||p.w||p.x||p.t=="e";
-return `<article class="g card"><button class="em${p.img?" ph":""}" data-a="holo" data-i="${p.id}" aria-label="Ver ${p.n} en grande">${pic(p)}<span class="vz">Ver en grande</span></button><div class="tags">${p.s?`<span class="tg tt">${p.s}</span>`:""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h3>${p.n}</h3>${p.d?`<p class="mu">${p.d}</p>`:""}${p.s?`<p class="mu">Último día para pedir: ${fmt(T[p.s])}</p>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar"}</button></article>`}
+return `<article class="g card"><button class="em${p.img?" ph":""}" data-a="holo" data-i="${p.id}" aria-label="Ver ${p.n} en grande">${pic(p)}<span class="vz">Ver en grande</span></button><div class="tags">${p.s?temp(p.s):""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h3>${p.n}</h3>${p.d?`<p class="mu">${p.d}</p>`:""}${p.s?`<p class="mu">Último día para pedir: ${fmt(T[p.s])}</p>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar"}</button></article>`}
 
 function render(){const L=P.filter(live),S=L.filter(p=>p.s),cats=["Todas",...new Set(L.map(p=>p.c))],list=L.filter(p=>(cat=="Todas"||p.c==cat)&&p.n.toLowerCase().includes(q));
-$("#ts").innerHTML=S.length?`<h2>De temporada</h2><div class="grid">${S.map(card).join("")}</div>`:"";
+$("#ts").innerHTML=S.length?`<h2>De temporada</h2><div class="tmpb">${[...new Set(S.map(p=>p.s))].map(temp).join("")}</div><div class="grid">${S.map(card).join("")}</div>`:"";
 $("#chips").innerHTML=cats.map(c=>`<button class="ch${c==cat?" on":""}" data-a="cat" data-c="${c}">${c}</button>`).join("");
 $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="mu">No encontramos productos con ese nombre. Prueba con otra palabra.</p>`;
 $("#np").textContent=L.length;$("#cnt").textContent=cart.reduce((s,l)=>s+l.q,0)}
@@ -176,37 +183,50 @@ function paletaDe(d){const B={};for(let i=0;i<d.length;i+=4){if(d[i+3]<200)conti
 const t=Object.values(B).sort((a,b)=>b.w-a.w)[0];return t?{h:(Math.atan2(t.y,t.x)*180/Math.PI+360)%360,s:Math.min(.85,Math.max(.5,t.s/t.w))}:null}
 function aplicarTema(p){const r=document.documentElement.style;if(!p){["--ac","--sf","--btn","--ut","--bg"].forEach(k=>r.removeProperty(k));return}
 const H=Math.round(p.h),S=Math.round(p.s*100);r.setProperty("--ac",`hsl(${H} ${S}% 36%)`);r.setProperty("--sf",`hsl(${H} 80% 94%)`);r.setProperty("--btn",`hsl(${H} 45% 22%)`);r.setProperty("--ut",`hsl(${H} 45% 20%)`);r.setProperty("--bg",`hsl(${H} 70% 97%)`)}
-async function portada(k,u,M){const pm=(M.portadas||{})[k];if(pm)return pm;
+async function portada(k,u,M){const pm=(M.portadas||{})[k];if(pm&&u===M[k])return pm;
 try{if(k=="spotify"){const r=await fetch("https://open.spotify.com/oembed?url="+encodeURIComponent(u));return(await r.json()).thumbnail_url}
-if(k=="youtube"){const m=u.match(/[?&]v=([\w-]{11})/);if(m)return`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(u));return(await r.json()).thumbnail_url}}catch(e){}return null}
+if(k=="youtube"){const m=u.match(/[?&]v=([\w-]{11})/);if(m)return`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(u));return(await r.json()).thumbnail_url}
+if(k=="apple"){const m=u.match(/[?&]i=(\d+)/)||u.match(/\/(?:album|song)\/[^/]*\/(\d+)/);if(m){const r=await fetch("https://itunes.apple.com/lookup?id="+m[1]),a=(await r.json()).results[0];return a&&a.artworkUrl100?a.artworkUrl100.replace("100x100","600x600"):null}}}catch(e){}return null}
+function semilla(u){const id=(u.match(/[?&](?:list|v)=([\w-]+)/)||u.split("?")[0].match(/([\w.-]+)\/?$/)||[u,u])[1];let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return{h:h%360,s:.62}}
 function colorear(src){return new Promise(ok=>{if(!src)return ok(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=40;const x=c.getContext("2d");x.drawImage(im,0,0,40,40);ok(paletaDe(x.getImageData(0,0,40,40).data))}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src=src})}
 function musica(){const M=CONFIG.musica||{},mb=$$("mbtn"),
 S=[["spotify","Spotify"],["apple","Apple Music"],["youtube","YouTube Music"]];
 if(!S.some(([k])=>M[k])){mb.style.display="none";return}
-const N=Object.fromEntries(S),
+const N=Object.fromEntries(S),spRe=/spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist)\/([A-Za-z0-9]+)/,
 emb={
-spotify:u=>{const m=u.match(/spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist)\/([A-Za-z0-9]+)/);return m?[`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,m[1]=="track"?152:352]:null},
-apple:u=>/^https:\/\/music\.apple\.com\//.test(u)?[u.replace("//music.apple.com","//embed.music.apple.com"),450]:null,
-youtube:u=>{let m=u.match(/[?&]list=([\w-]+)/);if(m)return[`https://www.youtube.com/embed/videoseries?list=${m[1]}`,360];m=u.match(/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})/);return m?[`https://www.youtube.com/embed/${m[1]||m[2]}`,360]:null}},
-nota={spotify:"Para escuchar las canciones completas, inicia sesión en Spotify en este navegador; si no, escucharás fragmentos.",apple:"Para escuchar las canciones completas, inicia sesión en Apple Music en este navegador; si no, escucharás fragmentos.",youtube:"Se reproduce con YouTube y puede incluir anuncios."},
-L={spotify:"https://accounts.spotify.com/es/login",apple:"https://music.apple.com/",youtube:"https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fmusic.youtube.com%2F"};
-const tabs=$$("mtabs"),fr=$$("mframe"),nt=$$("mnota"),tm=$$("mtem"),pal=$$("mpal"),ln=$$("mlink");let act=null;const U={...M};
+spotify:u=>{const m=u.match(spRe);return m?[`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`,m[1]=="track"?152:352]:null},
+apple:u=>/^https:\/\/music\.apple\.com\//.test(u)?[u.replace("//music.apple.com","//embed.music.apple.com"),/[?&]i=\d+|\/song\//.test(u)?175:450]:null,
+youtube:u=>{let m=u.match(/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})/);if(m)return[`https://www.youtube.com/embed/${m[1]||m[2]}`,360];m=u.match(/[?&]list=([\w-]+)/);return m?[`https://www.youtube.com/embed/videoseries?list=${m[1]}`,360]:null}},
+nota={spotify:"Con tu sesión iniciada en Spotify en este navegador oyes las canciones completas; si no, escucharás fragmentos.",apple:"Con tu sesión iniciada en Apple Music en este navegador oyes las canciones completas; si no, escucharás fragmentos. Apple no avisa si hay música sonando, así que el ícono se anima mientras el reproductor esté cargado.",youtube:"Se reproduce con YouTube y puede incluir anuncios."},
+B={spotify:"https://open.spotify.com/search",apple:"https://music.apple.com/us/search",youtube:"https://music.youtube.com/search"};
+const tabs=$$("mtabs"),fr=$$("mframe"),nt=$$("mnota"),tm=$$("mtem"),pal=$$("mpal"),ln=$$("mlink");let act=null,seq=0,SPI=null;const U={...M};
+const setPlay=v=>mb.classList.toggle("on",!!v);
+const spotApi=()=>new Promise(ok=>{if(SPI)return ok(SPI);window.onSpotifyIframeApiReady=a=>{SPI=a;ok(a)};const s=document.createElement("script");s.src="https://open.spotify.com/embed/iframe-api/v1";s.async=true;s.onerror=()=>ok(null);document.head.appendChild(s);setTimeout(()=>ok(SPI),6000)});
+const ytApi=()=>new Promise(ok=>{if(window.YT&&window.YT.Player)return ok(true);window.onYouTubeIframeAPIReady=()=>ok(true);const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;s.onerror=()=>ok(false);document.head.appendChild(s);setTimeout(()=>ok(!!(window.YT&&window.YT.Player)),6000)});
 async function tema(){if(!act)return;if(!pal.checked){aplicarTema(null);tm.textContent="";return}
-const k=act,p=await colorear(await portada(k,U[k],M));if(k!=act||!pal.checked)return;aplicarTema(p);
-tm.textContent=p?"Los colores de la tienda se tomaron de la portada de la lista.":"No pudimos leer la portada, así que se mantienen los colores de la tienda."}
-function cargar(k,url){tabs.querySelectorAll(".ch").forEach(x=>x.classList.toggle("on",x.dataset.k==k));act=k;
+const k=act,p0=await colorear(await portada(k,U[k],M));if(k!=act||!pal.checked)return;aplicarTema(p0||semilla(U[k]));
+tm.textContent=p0?"Los colores de la tienda se tomaron de la portada de esta lista.":"No pudimos leer la portada de esta lista, así que la tienda usa un color propio para ella."}
+async function cargar(k,url){const my=++seq;tabs.querySelectorAll(".ch").forEach(x=>x.classList.toggle("on",x.dataset.k==k));act=k;setPlay(false);
 if(!url){fr.innerHTML=`<p class="mu vac">Pronto tendremos nuestra lista de ${N[k]}.</p>`;nt.textContent="";tm.textContent="";return}
 const r=/^https:\/\//.test(url)?emb[k](url):null;
-if(!r){fr.innerHTML='<p class="mu vac">No pudimos cargar ese enlace. Revisa que sea una lista pública y vuelve a intentar.</p>';nt.textContent="";return}
-U[k]=url;fr.innerHTML=`<iframe src="${r[0]}" height="${r[1]}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Reproductor de ${N[k]}"></iframe>`;
-nt.innerHTML=nota[k]+` <a href="${esc(url)}" target="_blank" rel="noopener">Abrir en ${N[k]}</a>`;mb.classList.add("on");tema()}
+if(!r){fr.innerHTML='<p class="mu vac">No pudimos cargar ese enlace. Revisa que sea de una lista, un álbum o una canción de Spotify, Apple Music o YouTube. Los enlaces cortos (spotify.link) no funcionan: usa «Compartir» y copia el enlace completo.</p>';nt.textContent="";return}
+U[k]=url;nt.innerHTML=(url===M[k]?"<b>"+(M.titulo||"Lista de la tienda")+" en "+N[k]+".</b> ":"<b>Tu lista personalizada.</b> ")+nota[k]+` <a href="${esc(k=="youtube"?url.replace("//www.youtube.com","//music.youtube.com"):url)}" target="_blank" rel="noopener">Abrir en ${N[k]}</a>`;tema();
+const plain=()=>{if(my!=seq)return;fr.innerHTML=`<iframe src="${r[0]}" height="${r[1]}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Reproductor de ${N[k]}"></iframe>`;setPlay(true)};
+fr.innerHTML="";const host=document.createElement("div");host.innerHTML='<p class="mu vac">Cargando reproductor…</p>';fr.appendChild(host);
+try{
+if(k=="spotify"){const m=url.match(spRe),a=await spotApi();if(my!=seq)return;if(!a||!m)return plain();
+a.createController(host,{uri:`spotify:${m[1]}:${m[2]}`,width:"100%",height:r[1]},c=>{c.addListener("playback_update",e=>{if(my==seq)setPlay(e.data&&!e.data.isPaused)})})}
+else if(k=="youtube"){const ok=await ytApi();if(my!=seq)return;const l=url.match(/[?&]list=([\w-]+)/),v=url.match(/[?&]v=([\w-]{11})|youtu\.be\/([\w-]{11})/);if(!ok||!(l||v))return plain();
+new window.YT.Player(host,{width:"100%",height:r[1],...(v?{videoId:v[1]||v[2]}:{playerVars:{listType:"playlist",list:l[1]}}),events:{onStateChange:e=>{if(my==seq)setPlay(e.data===1)}}})}
+else plain()}catch(e){plain()}}
 tabs.innerHTML=S.map(([k,n])=>`<button class="ch" data-k="${k}">${n}</button>`).join("");
 tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)cargar(b.dataset.k,M[b.dataset.k])});
 $$("mw").addEventListener("click",e=>{const b=e.target.closest("[data-ml]");if(!b)return;const a=b.dataset.ml;
-if(a=="go"){const v=ln.value.trim(),k=/spotify\.com/.test(v)?"spotify":/music\.apple\.com/.test(v)?"apple":/youtu(\.be|be\.com)/.test(v)?"youtube":null;if(!k){toast("Pega un enlace de Spotify, Apple Music o YouTube");return}cargar(k,v);return}
+if(a=="go"){ir();return}
 if(!act){toast("Elige primero una plataforma");return}
-if(a=="login")window.open(L[act],"_blank","noopener,width=500,height=720");
-else if(a=="reload"){const f=fr.querySelector("iframe");if(f){const s=f.src;f.src="about:blank";setTimeout(()=>{f.src=s},60)}}});
-pal.addEventListener("change",tema)}
+if(a=="search")window.open(B[act],"_blank","noopener")});
+pal.addEventListener("change",tema);
+function ir(){const v=ln.value.trim();if(!v)return;const k=/spotify\.com/.test(v)?"spotify":/music\.apple\.com/.test(v)?"apple":/youtu(\.be|be\.com)/.test(v)?"youtube":null;if(!k){toast("Pega un enlace de Spotify, Apple Music o YouTube");return}cargar(k,v)}
+ln.addEventListener("keydown",e=>{if(e.key=="Enter")ir()});ln.addEventListener("paste",()=>setTimeout(ir,50))}
 musica();
 render();

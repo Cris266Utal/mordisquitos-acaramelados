@@ -195,3 +195,27 @@ body,header.main,.ut,.b,.ch,.eb,.pr,.tot,.em{transition:background-color .9s,col
 @media (prefers-reduced-motion:reduce){.eq i{animation:none}.ov.keep .dw{transition:none}}
 
 .mx{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.mx .b{flex:1;min-width:150px}
+
+/* ===== Ícono de música animado ===== */
+.eq{display:none!important}
+.act.on{color:var(--ac)}
+.act.on svg{animation:bn 1s ease-in-out infinite;transform-origin:50% 85%}
+.mn{position:absolute;top:2px;left:calc(50% + 3px);width:0;height:0;pointer-events:none}
+.mn i{position:absolute;left:0;top:0;font-style:normal;font-weight:700;font-size:12px;color:var(--ac);opacity:0}
+.act.on .mn i{animation:nt2 1.8s ease-out infinite}
+.mn i:nth-child(2){--x:-15px;font-size:10px;animation-delay:.6s}
+.mn i:nth-child(3){--x:20px;font-size:9px;animation-delay:1.2s}
+@keyframes bn{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.12)}75%{transform:rotate(9deg) scale(1.12)}}
+@keyframes nt2{0%{opacity:0;transform:translate(0,10px) scale(.6) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x,15px),-28px) scale(1) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){.act.on svg,.act.on .mn i{animation:none}}
+
+/* ===== Etiquetas de temporada ===== */
+.tmp{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 7px;border-radius:999px;font-size:12.5px;line-height:1.2;border:1px solid transparent;white-space:nowrap}
+.tmp b{font-weight:600}
+.tmp svg{width:20px;height:20px;flex:none}
+.tn{background:linear-gradient(135deg,#B3122F,#8E0F25);color:#FFF3D6;border-color:#E3B23C}
+.th{background:linear-gradient(135deg,#2B1745,#43275F);color:#FFD9A0;border-color:#F28C28}
+.td{background:linear-gradient(135deg,#C2185B,#A3134A);color:#FFF3E8;border-color:#FFCC80}
+.tmpb{display:flex;flex-wrap:wrap;gap:10px;margin:-4px 0 16px}
+.tmpb .tmp{font-size:15px;padding:5px 15px 5px 9px}
+.tmpb .tmp svg{width:26px;height:26px}

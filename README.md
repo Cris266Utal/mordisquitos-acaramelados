@@ -45,11 +45,17 @@ Los productos sin foto muestran un dibujo.
 ## Qué no incluye
 No tiene panel de administración ni pagos en línea. Para cambiar productos o precios se edita `script.js` y se vuelve a subir. Los pedidos llegan por WhatsApp o Instagram.
 
+## Etiquetas de temporada
+Los productos de temporada llevan una etiqueta sencilla en forma de píldora: en Navidad, fondo rojo con un arbolito con bolitas y el texto "Navidad"; en Halloween, fondo morado con una calabaza. Se definen en la lista `TEMP` de `script.js`, donde puedes agregar otras temporadas. El nombre de la temporada del producto (`s:"Navidad"`) debe coincidir con el de la lista.
+
 ## Música en la página
 Junto al carrito hay un botón "Música". Al tocarlo se abre un panel para elegir Spotify, Apple Music o YouTube Music, con el reproductor dentro de la página. La música sigue sonando aunque cierres el panel.
-- **Iniciar sesión:** abre la página oficial de la plataforma. Después de entrar, el visitante toca "Ya inicié sesión: recargar" para oír las canciones completas. Safari y Firefox suelen bloquear que el reproductor reconozca la sesión; en Chrome, Edge u Opera funciona mejor.
-- **Tu propia lista:** el visitante puede pegar el enlace público de su lista y escucharla en el panel.
-- **Listas de la tienda:** en `CONFIG.musica` (arriba de `script.js`) pega el enlace de tu lista de cada plataforma ("Compartir", "Copiar enlace"). Las tres pestañas aparecen siempre; las que no tengan enlace muestran "Pronto tendremos nuestra lista".
+- **Ícono animado:** mientras suena la música, el ícono del botón se mueve y salen de él pequeñas notas. En Spotify y YouTube se detecta si hay música sonando; Apple Music no lo informa, así que allí se anima mientras el reproductor está cargado.
+- **Listas y canciones por enlace:** el visitante pega el enlace de una lista, un álbum o una canción de Spotify, Apple Music o YouTube Music y se reproduce en el panel (las canciones usan un reproductor más pequeño). Para oír las canciones completas debe tener su sesión iniciada en la plataforma, en el mismo navegador; si no, oye fragmentos.
+- **Al elegir una plataforma** se abre su lista de éxitos del día. Quien prefiera otra copia el enlace de su lista o canción y lo pega en el campo del panel.
+- **Colores por lista:** cada lista cambia los colores de la tienda con los de su portada. Si no se puede leer la portada (por ejemplo, en las listas de Apple Music), la tienda usa un color propio y fijo para esa lista.
+- **Buscar en la plataforma:** abre el buscador oficial para encontrar la lista o canción y copiar su enlace.
+- **Listas de la tienda:** en `CONFIG.musica` (arriba de `script.js`) pega el enlace de tu lista de cada plataforma ("Compartir", "Copiar enlace"). Las tres pestañas aparecen siempre; las que no tengan enlace muestran "Pronto tendremos nuestra lista". Por defecto vienen listas de éxitos del día de ejemplo: Today's Top Hits (Spotify), Today's Hits (Apple Music) y The Hit List (YouTube Music); cámbialas por las tuyas cuando quieras.
 - **Colores según la portada:** se toman de la portada de la lista (automático en Spotify; en YouTube si el enlace es de un video). Para otra plataforma, guarda una imagen en `img/` y escribe su ruta en `CONFIG.musica.portadas`. La página no sigue la canción que va sonando ni su ritmo.
 
-**Por qué no se conecta la biblioteca personal de cada visitante:** eso exige registrar una aplicación con cada plataforma, y hoy Spotify limita las aplicaciones nuevas a 5 usuarios y pide que quien las crea tenga Premium. Apple Music requiere una cuenta de desarrollador de pago. La página nunca recibe correos ni contraseñas: el inicio de sesión lo maneja cada plataforma.
+**Por qué no hay inicio de sesión ni biblioteca personal:** las plataformas no permiten mostrar su pantalla de acceso dentro de otra página, y conectar la biblioteca de cada visitante exige registrar una aplicación con cada una (Spotify limita las nuevas a 5 usuarios; Apple Music pide una cuenta de desarrollador de pago). La página nunca recibe correos ni contraseñas.
