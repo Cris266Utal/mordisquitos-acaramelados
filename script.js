@@ -12,31 +12,38 @@ const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString("es-CL"),esc=
 const T={Navidad:"2026-12-22",Halloween:"2026-10-31"},LEAD=2;
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const now=new Date(),today=iso(now),minD=iso(new Date(now.getTime()+LEAD*864e5)),fmt=d=>d.slice(8)+"/"+d.slice(5,7);
+// Sabores de Frac: n = nombre, img = foto, hc = paleta del holograma, t = descripción
+const FR=[
+{n:"Clásica",img:"frac-clasica",hc:"amber",t:"Galleta sabor cacao con relleno cremoso. El sabor de siempre."},
+{n:"Vainilla",img:"frac-vainilla",hc:"cyan",t:"Galleta sabor cacao con relleno de crema blanca sabor vainilla."},
+{n:"Chocolate",img:"frac-chocolate",hc:"ember",t:"Galleta dorada con relleno de crema sabor chocolate."},
+{n:"Bi Cappuccino",img:"frac-bi-cappuccino",hc:"amber",t:"Galleta sabor cacao con relleno cremoso sabor cappuccino."},
+{n:"Bi Chocolate Frutilla",img:"frac-bi-chocolate-frutilla",hc:"rose",t:"Galleta dorada con relleno de crema de frutilla y chocolate."}];
 const P=[
-["Fracs","Galletas",850,"i","🍪",{d:"Galletas en varios sabores"}],
+["Fracs","Galletas",850,"i","🍪",{d:"5 sabores para elegir",v:FR.map(f=>f.n),vl:"Sabor",fr:FR,img:FR[0].img+".webp",hc:FR[0].hc}],
 ["Oreo pequeñas","Galletas",300,"i","🍪"],
 ["Carioca y Serranitas","Galletas",350,"i","🍪"],
 ["Gomitas","Gomitas",300,"i","🍬",{v:["Flippys","Amberries","Loops"],vl:"Tipo"}],
 ["Alfajor Panchito","Alfajores",350,"i","🥮",{k:[3,1000]}],
-["Alfajor Alfi","Alfajores",350,"i","🥮",{img:"alfi.webp"}],
+["Alfajor Alfi","Alfajores",350,"i","🥮",{img:"alfi.webp",hc:"amber"}],
 ["Winergy","Chocolates",750,"i","🍫"],
-["Capri almendra","Chocolates",500,"i","🍫",{img:"capri.webp"}],
-["Chocman","Chocolates",350,"i","🍫",{img:"chocman.webp"}],
+["Capri almendra","Chocolates",500,"i","🍫",{img:"capri.webp",hc:"amber"}],
+["Chocman","Chocolates",350,"i","🍫",{img:"chocman.webp",hc:"cyan"}],
 ["Tres Negritos","Chocolates",350,"i","🍫",{k:[3,1000]}],
 ["Ricolate","Chocolates",400,"i","🍫"],
 ["Golpe","Chocolates",350,"i","🍫"],
 ["Suflitos de papa y queso","Snacks",400,"i","🥨"],
 ["Pingüinos","Snacks",650,"i","🧁"],
 ["Score 473 ml","Energéticas",1100,"i","⚡"],
-["Monster Blanca (Ultra)","Energéticas",1850,"i","⚡",{img:"monster-blanca.webp"}],
+["Monster Blanca (Ultra)","Energéticas",1850,"i","⚡",{img:"monster-blanca.webp",hc:"cyan"}],
 ["Monster tradicional","Energéticas",1850,"i","⚡"],
 ["Monster Aussie Lemonade","Energéticas",1900,"i","⚡"],
-["Sprite en lata","Gaseosas",1000,"i","🥤",{img:"sprite.webp"}],
-["Coca-Cola en lata","Gaseosas",1000,"i","🥤",{img:"coca-cola.webp"}],
-["Coca-Cola Zero en lata","Gaseosas",1000,"i","🥤",{img:"coca-cola-zero.webp"}],
-["Inca Kola en lata","Gaseosas",1200,"i","🥤",{img:"inca-kola.webp"}],
-["Bilz en lata","Gaseosas",1100,"i","🥤",{img:"bilz.webp"}],
-["Pap 591 ml","Gaseosas",1200,"i","🥤",{img:"pap.webp"}],
+["Sprite en lata","Gaseosas",1000,"i","🥤",{img:"sprite.webp",hc:"green"}],
+["Coca-Cola en lata","Gaseosas",1000,"i","🥤",{img:"coca-cola.webp",hc:"cyan"}],
+["Coca-Cola Zero en lata","Gaseosas",1000,"i","🥤",{img:"coca-cola-zero.webp",hc:"ember"}],
+["Inca Kola en lata","Gaseosas",1200,"i","🥤",{img:"inca-kola.webp",hc:"gold"}],
+["Bilz en lata","Gaseosas",1100,"i","🥤",{img:"bilz.webp",hc:"ember"}],
+["Pap 591 ml","Gaseosas",1200,"i","🥤",{img:"pap.webp",hc:"orange"}],
 ["Coca-Cola o Sprite 591 ml","Gaseosas",1200,"i","🥤",{v:["Coca-Cola","Sprite"],vl:"Sabor"}],
 ["Jugo Watt’s en caja","Jugos",450,"i","🧃",{v:["Manzana","Piña","Durazno"],vl:"Sabor"}],
 ["Cocadas","Repostería",400,"e","🥥",{k:[3,1000]}],
@@ -50,7 +57,7 @@ const P=[
 ["Bombones mágicos","Repostería",1000,"e","👻",{s:"Halloween",v:["Fantasma","Calabaza","Gorro de bruja"],vl:"Forma",w:["Oreo","Bon o Bon","Manjar-nuez"],wl:"Relleno",a:"El relleno de manjar-nuez contiene frutos secos."}],
 ["Galletas de Halloween","Repostería",1000,"e","🎃",{s:"Halloween",v:["Calabaza","Fantasma"],vl:"Diseño"}],
 ["Gomitas de ojos","Gomitas",200,"i","👀",{s:"Halloween"}],
-["Fanta de Halloween","Gaseosas",1000,"i","🎃",{s:"Halloween",img:"fanta-halloween.webp"}]
+["Fanta de Halloween","Gaseosas",1000,"i","🎃",{s:"Halloween",img:"fanta-halloween.webp",hc:"violet"}]
 ].map((a,i)=>({id:i,n:a[0],c:a[1],p:a[2],t:a[3],e:a[4],...(a[5]||{})}));
 const live=p=>!p.s||T[p.s]>=today;
 const calc=(p,q,x)=>(p.k?Math.floor(q/p.k[0])*p.k[1]+(q%p.k[0])*p.p:q*p.p)+q*x*(p.x||0);
@@ -88,7 +95,14 @@ const CAT_T={Galletas:"Crujientes, ideales para compartir.",Gomitas:"Masticables
 function holo(id){const p=P[id],o=p.v||p.w||p.x||p.t=="e";
 const hook=p.k?`Llévate ${p.k[0]} por ${money(p.k[1])}`:p.s?`Disponible solo hasta el ${fmt(T[p.s])}`:p.t=="e"?"Hecho por encargo, solo para ti":"Agrégalo a tu pedido y listo";
 const txt=p.d||(p.n.toLowerCase()=="winergy"?"Barra recubierta de chocolate con leche, con caramelo y maní.":CAT_T[p.c]||"");
-$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="gw"></div><div class="beam"></div><div class="rays"></div>${[12,26,38,52,64,76,88].map((l,i)=>`<i class="pt" style="left:${l}%;animation-delay:${(i*.55).toFixed(2)}s;animation-duration:${3+i%3}s"></i>`).join("")}<div class="or o1"></div><div class="or o2"></div><div class="pv${p.img?" ph":""}">${pic(p)}<div class="sc"></div></div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?temp(p.s):""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx">${txt}</p><div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" data-a="${o?"open":"add"}" data-i="${p.id}">${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
+$("#hl").className="hl pal-"+(p.hc||"cyan");
+$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="gw"></div><div class="beam"></div><div class="rays"></div>${[12,26,38,52,64,76,88].map((l,i)=>`<i class="pt" style="left:${l}%;animation-delay:${(i*.55).toFixed(2)}s;animation-duration:${3+i%3}s"></i>`).join("")}<div class="or o1"></div><div class="or o2"></div><div class="pv${p.img?" ph":""}">${pic(p)}<div class="sc"></div></div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?temp(p.s):""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx" id="htx">${p.fr?p.fr[0].t:txt}</p>${p.fr?`<div class="sbt">Elige tu sabor: <b id="fln">${p.fr[0].n}</b></div><div class="sbs" role="group" aria-label="Sabores disponibles">${p.fr.map((f,j)=>`<button type="button" class="sb${j?"":" on"}" data-a="fl" data-i="${p.id}" data-f="${j}" aria-pressed="${j?"false":"true"}" aria-label="${f.n}"><img src="img/${f.img}-mini.webp" alt="" width="40" height="40"><span>${f.n}</span></button>`).join("")}</div>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" id="hob" data-a="${o?"open":"add"}" data-i="${p.id}"${p.fr?` data-fv="${p.fr[0].n}"`:""}>${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
+function flavor(id,j){const p=P[id],f=p.fr&&p.fr[j];if(!f)return;
+const hl=$("#hl"),img=hl.querySelector(".pv img"),n=new Image();
+hl.className="hl pal-"+f.hc;
+hl.querySelectorAll(".sb").forEach((b,k)=>{b.classList.toggle("on",k==j);b.setAttribute("aria-pressed",k==j)});
+$("#fln").textContent=f.n;$("#htx").textContent=f.t;$("#hob").dataset.fv=f.n;
+if(img){img.classList.add("fd");n.onload=()=>{img.src=n.src;img.alt=p.n+" "+f.n;img.classList.remove("fd")};n.onerror=()=>img.classList.remove("fd");n.src="img/"+f.img+".webp"}}
 const TEMP={
 Navidad:{c:"tn",i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L17 10H7z" fill="#2F9E4F"/><path d="M12 7.5L19 15.5H5z" fill="#2F9E4F"/><path d="M12 11L21 20H3z" fill="#27853F"/><rect x="10.6" y="19.6" width="2.8" height="3.2" fill="#8B5A2B"/><path d="M12 .6l1 2 2.2.3-1.6 1.5.4 2.1-2-1.1-2 1.1.4-2.1L8.8 2.9l2.2-.3z" fill="#FFD25A"/><circle cx="10.2" cy="13.2" r="1.3" fill="#C8102E"/><circle cx="14.6" cy="15.6" r="1.3" fill="#E3B23C"/><circle cx="8.6" cy="18" r="1.3" fill="#E3B23C"/><circle cx="15.6" cy="18.4" r="1.3" fill="#C8102E"/><circle cx="12.2" cy="9.4" r=".9" fill="#FFF3D6"/></svg>'},
 Halloween:{c:"th",i:'<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="9" ry="7" fill="#F28C28"/><path d="M9.5 7.5q-2.5 6.5 0 13M14.5 7.5q2.5 6.5 0 13" fill="none" stroke="#C9650F" stroke-width="1.2"/><rect x="11" y="4" width="2.4" height="4" rx="1" fill="#3F7A2A"/></svg>'},
@@ -108,7 +122,7 @@ $("#np").textContent=L.length;$("#cnt").textContent=cart.reduce((s,l)=>s+l.q,0)}
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",1600)}
 const show=s=>$(s).classList.add("on"),hide=s=>$(s).classList.remove("on");
 
-function open(id){const p=P[id];cur=p;
+function open(id,pre){const p=P[id];cur=p;
 const sel=(k,l,a)=>a?`<label>${l}<select id="${k}">${a.map(x=>`<option>${x}</option>`).join("")}</select></label>`:"";
 $("#md").innerHTML=`<h2 style="margin:0 0 4px"><span class="ia">${pic(p)}</span>${p.n}</h2>${p.d?`<p class="mu">${p.d}</p>`:""}<div class="pr">${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}
 ${sel("fv",p.vl,p.v)}${sel("fw",p.wl,p.w)}
@@ -118,7 +132,7 @@ ${p.t=="e"?`<label>Fecha de entrega<input id="fd" type="date" min="${minD}"></la
 <p class="mu" style="margin-top:10px">${p.a||(p.t=="e"?"Consulta los alérgenos al coordinar tu pedido.":"")}</p>
 <div style="margin-top:12px"><span class="tot" id="tt"></span> <span class="pk" id="sv"></span></div>
 <div class="row"><button class="b b2" data-a="x1">Cerrar</button><button class="b" data-a="addm">Agregar al carrito</button></div>`;
-show("#o1");upd()}
+show("#o1");if(pre&&$("#fv"))$("#fv").value=pre;upd()}
 function mx(){return [...document.querySelectorAll("input.xc:checked")].map(e=>e.value)}
 function upd(){const p=cur,n=Math.max(1,Math.min(30,+$("#fq").value||1)),t=calc(p,n,mx().length);$("#tt").textContent=money(t);const s=p.k?n*p.p-calc(p,n,0):0;$("#sv").textContent=s>0?"Ahorras "+money(s):""}
 
@@ -146,7 +160,8 @@ const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,i=+t.datas
 if(a=="cat"){cat=t.dataset.c;render()}
 else if(a=="go")$("#cat").scrollIntoView();
 else if(a=="how")$("#how").scrollIntoView();
-else if(a=="open"){hide("#o3");open(i)}
+else if(a=="open"){hide("#o3");open(i,t.dataset.fv)}
+else if(a=="fl")flavor(i,+t.dataset.f)
 else if(a=="holo")holo(i);
 else if(a=="x3")hide("#o3");
 else if(a=="music")show("#o4");
