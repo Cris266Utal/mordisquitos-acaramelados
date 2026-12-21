@@ -4,7 +4,7 @@
 // logo: ruta de tu logo dentro de la carpeta img (ej. "img/logo.png")
 const CONFIG={whatsapp:"",instagram:"",logo:"",
 // musica: pega el enlace de tu lista (Compartir > Copiar enlace). Deja "" las plataformas que no uses.
-musica:{spotify:"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",apple:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",youtube:"https://www.youtube.com/playlist?list=RDCLAK5uy_nlmZAEsjgUqCKMcVcmxci_8v8AIZ5qfwA",
+musica:{spotify:"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",apple:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",youtube:"https://www.youtube.com/playlist?list=PL4fGSI1pDJn777t00zYu_BKjXHUdhkXH9",
 // titulo: cómo se llaman las listas de la tienda en el panel
 titulo:"Éxitos del día"}};
 
@@ -19,12 +19,20 @@ const FR=[
 {n:"Chocolate",img:"frac-chocolate",hc:"ember",t:"Galleta dorada con relleno de crema sabor chocolate."},
 {n:"Bi Cappuccino",img:"frac-bi-cappuccino",hc:"amber",t:"Galleta sabor cacao con relleno cremoso sabor cappuccino."},
 {n:"Bi Chocolate Frutilla",img:"frac-bi-chocolate-frutilla",hc:"rose",t:"Galleta dorada con relleno de crema de frutilla y chocolate."}];
+// Gomitas y galletas Fruna: cada opción tiene su foto, paleta de holograma (hc) y descripción (t)
+const GM=[
+{n:"Flipy",img:"gomitas-flipy",hc:"cyan",t:"Gomitas de Ambrosoli con forma de delfín."},
+{n:"Amberries",img:"gomitas-amberries",hc:"rose",t:"Gomitas de Ambrosoli con forma de frambuesas y moras."},
+{n:"Loop",img:"gomitas-loop",hc:"gold",t:"Gomitas ácidas de Ambrosoli en forma de anillo."}];
+const CS=[
+{n:"Carioca",img:"carioca",hc:"orange",t:"Galletas sabor a chocolate rellenas con crema de vainilla."},
+{n:"Serranita",img:"serranita",hc:"green",t:"Galletas rellenas con crema sabor a limón."}];
 const P=[
 ["Fracs","Galletas",850,"i","🍪",{d:"5 sabores para elegir",v:FR.map(f=>f.n),vl:"Sabor",fr:FR,img:FR[0].img+".webp",hc:FR[0].hc}],
-["Oreo pequeñas","Galletas",300,"i","🍪"],
-["Carioca y Serranitas","Galletas",350,"i","🍪"],
-["Gomitas","Gomitas",300,"i","🍬",{v:["Flippys","Amberries","Loops"],vl:"Tipo"}],
-["Alfajor Panchito","Alfajores",350,"i","🥮",{k:[3,1000]}],
+["Oreo pequeñas","Galletas",300,"i","🍪",{img:"oreo-mini.webp",hc:"cyan"}],
+["Carioca y Serranitas","Galletas",350,"i","🍪",{d:"2 galletas para elegir",v:CS.map(f=>f.n),vl:"Galleta",fr:CS,img:CS[0].img+".webp",hc:CS[0].hc}],
+["Gomitas","Gomitas",300,"i","🍬",{d:"3 tipos para elegir",v:GM.map(f=>f.n),vl:"Tipo",fr:GM,img:GM[0].img+".webp",hc:GM[0].hc}],
+["Alfajor Panchito","Alfajores",350,"i","🥮",{k:[3,1000],img:"panchito.webp",hc:"amber"}],
 ["Alfajor Alfi","Alfajores",350,"i","🥮",{img:"alfi.webp",hc:"amber"}],
 ["Winergy","Chocolates",750,"i","🍫"],
 ["Capri almendra","Chocolates",500,"i","🍫",{img:"capri.webp",hc:"amber"}],
@@ -96,7 +104,7 @@ function holo(id){const p=P[id],o=p.v||p.w||p.x||p.t=="e";
 const hook=p.k?`Llévate ${p.k[0]} por ${money(p.k[1])}`:p.s?`Disponible solo hasta el ${fmt(T[p.s])}`:p.t=="e"?"Hecho por encargo, solo para ti":"Agrégalo a tu pedido y listo";
 const txt=p.d||(p.n.toLowerCase()=="winergy"?"Barra recubierta de chocolate con leche, con caramelo y maní.":CAT_T[p.c]||"");
 $("#hl").className="hl pal-"+(p.hc||"cyan");
-$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="gw"></div><div class="beam"></div><div class="rays"></div>${[12,26,38,52,64,76,88].map((l,i)=>`<i class="pt" style="left:${l}%;animation-delay:${(i*.55).toFixed(2)}s;animation-duration:${3+i%3}s"></i>`).join("")}<div class="or o1"></div><div class="or o2"></div><div class="pv${p.img?" ph":""}">${pic(p)}<div class="sc"></div></div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?temp(p.s):""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx" id="htx">${p.fr?p.fr[0].t:txt}</p>${p.fr?`<div class="sbt">Elige tu sabor: <b id="fln">${p.fr[0].n}</b></div><div class="sbs" role="group" aria-label="Sabores disponibles">${p.fr.map((f,j)=>`<button type="button" class="sb${j?"":" on"}" data-a="fl" data-i="${p.id}" data-f="${j}" aria-pressed="${j?"false":"true"}" aria-label="${f.n}"><img src="img/${f.img}-mini.webp" alt="" width="40" height="40"><span>${f.n}</span></button>`).join("")}</div>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" id="hob" data-a="${o?"open":"add"}" data-i="${p.id}"${p.fr?` data-fv="${p.fr[0].n}"`:""}>${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
+$("#hl").innerHTML=`<div class="hg"><div class="hs"><div class="gw"></div><div class="beam"></div><div class="rays"></div>${[12,26,38,52,64,76,88].map((l,i)=>`<i class="pt" style="left:${l}%;animation-delay:${(i*.55).toFixed(2)}s;animation-duration:${3+i%3}s"></i>`).join("")}<div class="or o1"></div><div class="or o2"></div><div class="pv${p.img?" ph":""}">${pic(p)}<div class="sc"></div></div><div class="proj"></div></div><div class="hi"><div class="tags">${p.s?temp(p.s):""}${p.t=="e"?`<span class="tg te">Por encargo</span>`:""}</div><h2>${p.n}</h2><span class="hk">${hook}</span><p class="tx" id="htx">${p.fr?p.fr[0].t:txt}</p>${p.fr?`<div class="sbt">Elige tu ${(p.vl||"sabor").toLowerCase()}: <b id="fln">${p.fr[0].n}</b></div><div class="sbs" role="group" aria-label="Opciones disponibles">${p.fr.map((f,j)=>`<button type="button" class="sb${j?"":" on"}" data-a="fl" data-i="${p.id}" data-f="${j}" aria-pressed="${j?"false":"true"}" aria-label="${f.n}"><img src="img/${f.img}-mini.webp" alt="" width="40" height="40"><span>${f.n}</span></button>`).join("")}</div>`:""}<div class="pr">${p.x?"Desde ":""}${money(p.p)}</div>${p.k?`<div class="pk">${p.k[0]} por ${money(p.k[1])}</div>`:""}<div class="row"><button class="b b2" data-a="x3">Cerrar</button><button class="b" id="hob" data-a="${o?"open":"add"}" data-i="${p.id}"${p.fr?` data-fv="${p.fr[0].n}"`:""}>${o?"Elegir opciones":"Agregar al carrito"}</button></div></div></div>`;show("#o3")}
 function flavor(id,j){const p=P[id],f=p.fr&&p.fr[j];if(!f)return;
 const hl=$("#hl"),img=hl.querySelector(".pv img"),n=new Image();
 hl.className="hl pal-"+f.hc;
@@ -139,19 +147,19 @@ function upd(){const p=cur,n=Math.max(1,Math.min(30,+$("#fq").value||1)),t=calc(
 function add(l){l.key=JSON.stringify([l.id,l.v,l.w,l.xs,l.d]);const f=cart.find(c=>c.key==l.key);f?f.q+=l.q:cart.push(l);render();toast("Agregado al carrito")}
 
 function drawer(){const D=$("#dw");
-if(step==2){D.innerHTML=`<h2 style="margin-top:0">¡Pedido listo!</h2><p>Número de pedido: <b>${order.no}</b></p><pre class="g">${esc(order.txt)}</pre><p class="mu">Para terminar, envía tu pedido y te confirmaremos el pago y la entrega.</p><div class="row">${CONFIG.whatsapp?`<a class="b lk" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero hacer este pedido ("+order.no+"):\n"+order.txt)}">Enviar por WhatsApp</a>`:""}${CONFIG.instagram?`<a class="b lk" target="_blank" rel="noopener" href="https://ig.me/m/${CONFIG.instagram}">Escribir por Instagram</a>`:""}<button class="b b2" data-a="copy">Copiar pedido</button><button class="b b2" data-a="done">Cerrar</button></div>`;return}
+if(step==2){D.innerHTML=`<h2 style="margin-top:0">¡Pedido listo!</h2><p>Número de pedido: <b>${order.no}</b></p><pre class="g">${esc(order.txt)}</pre><p class="mu">Para terminar, envía tu pedido y te confirmaremos el pago y el retiro.</p><div class="row">${CONFIG.whatsapp?`<a class="b lk" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero hacer este pedido ("+order.no+"):\n"+order.txt)}">Enviar por WhatsApp</a>`:""}${CONFIG.instagram?`<a class="b lk" target="_blank" rel="noopener" href="https://ig.me/m/${CONFIG.instagram}">Escribir por Instagram</a>`:""}<button class="b b2" data-a="copy">Copiar pedido</button><button class="b b2" data-a="done">Cerrar</button></div>`;return}
 const mixed=new Set(cart.map(l=>P[l.id].t)).size>1,tot=cart.reduce((s,l)=>s+calc(P[l.id],l.q,l.xs.length),0);
 const head=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${step?"Finalizar pedido":"Tu carrito"}</h2><button class="b b2" data-a="x2">Cerrar</button></div>`;
 if(!cart.length){D.innerHTML=head+`<p class="mu" style="margin-top:16px">Tu carrito está vacío. Agrega productos desde el catálogo.</p>`;return}
 if(step==0){D.innerHTML=head+cart.map((l,i)=>{const p=P[l.id],o=[l.v,l.w,...l.xs].filter(Boolean).join(", ");return `<div class="ln"><div><h3><span class="ia">${pic(p)}</span>${p.n}</h3><p class="mu">${esc(o)}${l.d?(o?" · ":"")+"Entrega "+fmt(l.d):""}</p></div><b>${money(calc(p,l.q,l.xs.length))}</b><div class="qt"><button data-a="m" data-i="${i}" aria-label="Menos">−</button>${l.q}<button data-a="p" data-i="${i}" aria-label="Más">+</button></div><button class="ch" data-a="del" data-i="${i}" style="justify-self:end">Quitar</button></div>`}).join("")+`<div style="display:flex;justify-content:space-between;margin-top:18px"><span>Total</span><span class="tot">${money(tot)}</span></div><div class="row"><button class="b" data-a="next">Continuar</button></div>`;return}
-D.innerHTML=head+`<label>Nombre<input id="cn" autocomplete="name"></label><div class="er" id="e1"></div><label>Contacto (Instagram o teléfono)<input id="cc"></label><div class="er" id="e2"></div><label>Entrega<select id="ce"><option>Retiro</option><option>Despacho</option></select></label>${mixed?`<label>Tu pedido mezcla productos listos y por encargo. ¿Cómo prefieres recibirlo?</label><label class="xk"><input type="radio" name="pf" value="Todo junto en la fecha del encargo" checked>Todo junto en la fecha del encargo</label><label class="xk"><input type="radio" name="pf" value="Entregas separadas">Entregas separadas</label><p class="mu">Lo confirmamos contigo por mensaje.</p>`:""}<label>Comentarios<textarea id="cm" rows="2"></textarea></label><div style="display:flex;justify-content:space-between;margin-top:16px"><span>Total</span><span class="tot">${money(tot)}</span></div><div class="row"><button class="b b2" data-a="back">Volver</button><button class="b" data-a="send">Enviar pedido</button></div>`}
+D.innerHTML=head+`<label>Nombre<input id="cn" autocomplete="name"></label><div class="er" id="e1"></div><label>Contacto (Instagram o teléfono)<input id="cc"></label><div class="er" id="e2"></div><p class="mu" style="margin:14px 0 0">Todos los pedidos se retiran en la universidad.${cart.some(l=>P[l.id].t=="e")?" La repostería se pide con anticipación y coordinamos contigo dónde entregártela.":""}</p>${mixed?`<label>Tu pedido mezcla productos listos y por encargo. ¿Cómo prefieres recibirlo?</label><label class="xk"><input type="radio" name="pf" value="Todo junto en la fecha del encargo" checked>Todo junto en la fecha del encargo</label><label class="xk"><input type="radio" name="pf" value="Entregas separadas">Entregas separadas</label><p class="mu">Lo confirmamos contigo por mensaje.</p>`:""}<label>Comentarios<textarea id="cm" rows="2"></textarea></label><div style="display:flex;justify-content:space-between;margin-top:16px"><span>Total</span><span class="tot">${money(tot)}</span></div><div class="row"><button class="b b2" data-a="back">Volver</button><button class="b" data-a="send">Enviar pedido</button></div>`}
 
 function send(){let ok=true;const n=$("#cn"),c=$("#cc");
 [[n,"#e1","Escribe tu nombre."],[c,"#e2","Escribe un contacto para coordinar el pedido."]].forEach(([i,e,m])=>{const bad=!i.value.trim();i.classList.toggle("bad",bad);$(e).textContent=bad?m:"";if(bad)ok=false});
 if(!ok)return;
 const pf=document.querySelector("input[name=pf]:checked"),tot=cart.reduce((s,l)=>s+calc(P[l.id],l.q,l.xs.length),0);
 const lines=cart.map(l=>{const p=P[l.id],o=[l.v,l.w,...l.xs].filter(Boolean).join(", ");return `• ${l.q} × ${p.n}${o?" ("+o+")":""}${l.d?" · entrega "+fmt(l.d):""} — ${money(calc(p,l.q,l.xs.length))}`});
-order={no:"MA-"+(1000+Math.floor(Math.random()*9000)),txt:`${lines.join("\n")}\nTotal: ${money(tot)}\nCliente: ${n.value.trim()} (${c.value.trim()})\n${$("#ce").value}${pf?"\n"+pf.value:""}${$("#cm").value.trim()?"\nComentarios: "+$("#cm").value.trim():""}`};
+order={no:"MA-"+(1000+Math.floor(Math.random()*9000)),txt:`${lines.join("\n")}\nTotal: ${money(tot)}\nCliente: ${n.value.trim()} (${c.value.trim()})\nRetiro en la universidad${cart.some(l=>P[l.id].t=="e")?"\nRepostería: coordinar el lugar de entrega":""}${pf?"\n"+pf.value:""}${$("#cm").value.trim()?"\nComentarios: "+$("#cm").value.trim():""}`};
 cart=[];step=2;render();drawer()}
 
 document.addEventListener("click",e=>{
@@ -193,8 +201,8 @@ if(CONFIG.logo){const lg=document.querySelector(".logo svg");if(lg)lg.outerHTML=
 const $$=id=>document.getElementById(id);
 // Colores de marca de cada plataforma: h = tono (0-360), s = saturación (0-1), l = luminosidad del color de acento (%)
 const MARCA={spotify:{h:141,s:.75,l:28},apple:{h:340,s:.85,l:38},youtube:{h:350,s:.9,l:38}};
-function aplicarTema(p){const r=document.documentElement.style;if(!p){["--ac","--sf","--btn","--ut","--bg"].forEach(k=>r.removeProperty(k));return}
-const H=Math.round(p.h),S=Math.round(p.s*100),L=p.l||36;r.setProperty("--ac",`hsl(${H} ${S}% ${L}%)`);r.setProperty("--sf",`hsl(${H} 80% 94%)`);r.setProperty("--btn",`hsl(${H} 45% 22%)`);r.setProperty("--ut",`hsl(${H} 45% 20%)`);r.setProperty("--bg",`hsl(${H} 70% 97%)`)}
+function aplicarTema(p){const r=document.documentElement.style;if(!p){["--ac","--sf","--btn","--bg"].forEach(k=>r.removeProperty(k));return}
+const H=Math.round(p.h),S=Math.round(p.s*100),L=p.l||36;r.setProperty("--ac",`hsl(${H} ${S}% ${L}%)`);r.setProperty("--sf",`hsl(${H} 80% 94%)`);r.setProperty("--btn",`hsl(${H} 45% 22%)`);r.setProperty("--bg",`hsl(${H} 70% 97%)`)}
 function musica(){const M=CONFIG.musica||{},mb=$$("mbtn"),
 S=[["spotify","Spotify"],["apple","Apple Music"],["youtube","YouTube Music"]];
 if(!S.some(([k])=>M[k])){mb.style.display="none";return}
@@ -217,7 +225,8 @@ if(!url){fr.innerHTML=`<p class="mu vac">Pronto tendremos nuestra lista de ${N[k
 const r=/^https:\/\//.test(url)?emb[k](url):null;
 if(!r){fr.innerHTML='<p class="mu vac">No pudimos cargar ese enlace. Revisa que sea de una lista, un álbum o una canción de Spotify, Apple Music o YouTube. Los enlaces cortos (spotify.link) no funcionan: usa «Compartir» y copia el enlace completo.</p>';nt.textContent="";return}
 U[k]=url;nt.innerHTML=(url===M[k]?"<b>"+(M.titulo||"Lista de la tienda")+" en "+N[k]+".</b> ":"<b>Tu lista personalizada.</b> ")+nota[k]+` <a href="${esc(k=="youtube"?url.replace("//www.youtube.com","//music.youtube.com"):url)}" target="_blank" rel="noopener">Abrir en ${N[k]}</a>`;tema();
-const plain=()=>{if(my!=seq)return;fr.innerHTML=`<iframe src="${r[0]}" height="${r[1]}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Reproductor de ${N[k]}"></iframe>`;setPlay(true)};
+const plain=()=>{if(my!=seq)return;fr.innerHTML=`<iframe src="${r[0]}" height="${r[1]}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Reproductor de ${N[k]}"></iframe>`;setPlay(true)};
+if(k=="youtube"&&location.protocol=="file:"){fr.innerHTML='<p class="mu vac">YouTube no deja reproducir música cuando abres el archivo index.html directo desde tu computador (error 153). Funciona en la página publicada, o abriendo la carpeta con un servidor local.</p>';return}
 fr.innerHTML="";const host=document.createElement("div");host.innerHTML='<p class="mu vac">Cargando reproductor…</p>';fr.appendChild(host);
 try{
 if(k=="spotify"){const m=url.match(spRe),a=await spotApi();if(my!=seq)return;if(!a||!m)return plain();
