@@ -24,6 +24,9 @@ const GM=[
 {n:"Flipy",img:"gomitas-flipy",hc:"cyan",t:"Gomitas de Ambrosoli con forma de delfín."},
 {n:"Amberries",img:"gomitas-amberries",hc:"rose",t:"Gomitas de Ambrosoli con forma de frambuesas y moras."},
 {n:"Loop",img:"gomitas-loop",hc:"gold",t:"Gomitas ácidas de Ambrosoli en forma de anillo."}];
+const SF=[
+{n:"Papa",img:"sufles-papa",hc:"green",t:"Cereal horneado de maíz sabor a papa, de Fruna."},
+{n:"Queso",img:"sufles-queso",hc:"orange",t:"Cereal horneado de maíz sabor a queso, de Fruna."}];
 const CS=[
 {n:"Carioca",img:"carioca",hc:"orange",t:"Galletas sabor a chocolate rellenas con crema de vainilla."},
 {n:"Serranita",img:"serranita",hc:"green",t:"Galletas rellenas con crema sabor a limón."}];
@@ -33,14 +36,14 @@ const P=[
 ["Carioca y Serranitas","Galletas",350,"i","🍪",{d:"2 galletas para elegir",v:CS.map(f=>f.n),vl:"Galleta",fr:CS,img:CS[0].img+".webp",hc:CS[0].hc}],
 ["Gomitas","Gomitas",300,"i","🍬",{d:"3 tipos para elegir",v:GM.map(f=>f.n),vl:"Tipo",fr:GM,img:GM[0].img+".webp",hc:GM[0].hc}],
 ["Alfajor Panchito","Alfajores",350,"i","🥮",{k:[3,1000],img:"panchito.webp",hc:"amber"}],
-["Alfajor Alfi","Alfajores",350,"i","🥮",{img:"alfi.webp",hc:"amber"}],
-["Winergy","Chocolates",750,"i","🍫"],
+["Alfajor Alfi","Alfajores",350,"i","🥮",{img:"alfi.webp",hc:"cyan"}],
+["Winergy","Chocolates",750,"i","🍫",{img:"winergy.webp",hc:"amber"}],
 ["Capri almendra","Chocolates",500,"i","🍫",{img:"capri.webp",hc:"amber"}],
 ["Chocman","Chocolates",350,"i","🍫",{img:"chocman.webp",hc:"cyan"}],
-["Tres Negritos","Chocolates",350,"i","🍫",{k:[3,1000]}],
-["Ricolate","Chocolates",400,"i","🍫"],
+["Tres Negritos","Chocolates",350,"i","🍫",{k:[3,1000],img:"tres-negritos.webp",hc:"orange"}],
+["Ricolate","Chocolates",400,"i","🍫",{img:"ricolate.webp",hc:"cyan"}],
 ["Golpe","Chocolates",350,"i","🍫"],
-["Suflitos de papa y queso","Snacks",400,"i","🥨"],
+["Suflitos de papa y queso","Snacks",400,"i","🥨",{d:"2 sabores para elegir",v:SF.map(f=>f.n),vl:"Sabor",fr:SF,img:SF[0].img+".webp",hc:SF[0].hc}],
 ["Pingüinos","Snacks",650,"i","🧁"],
 ["Score 473 ml","Energéticas",1100,"i","⚡"],
 ["Monster Blanca (Ultra)","Energéticas",1850,"i","⚡",{img:"monster-blanca.webp",hc:"cyan"}],
