@@ -29,7 +29,7 @@ Haz doble clic en `index.html`.
 ```js
 const CONFIG={whatsapp:"56912345678",instagram:"tu.usuario",logo:"img/logo.png"};
 ```
-Con WhatsApp configurado, el pedido se envía con un botón. Sin él, el cliente puede copiar el pedido y pegarlo en tu Instagram.
+Al terminar el pedido, el cliente elige WhatsApp o Instagram y presiona «Enviar mi pedido». WhatsApp abre tu chat con el mensaje ya escrito. Instagram no permite prellenar mensajes: la página copia el pedido y el cliente lo pega en tu chat. Escribe el WhatsApp como `569XXXXXXXX` y el Instagram sin `@`; solo aparecen las opciones que configures.
 
 **Productos** (lista `P` en `script.js`). Cada producto es:
 `["Nombre","Categoría",precio,"i" o "e","🍫",{opciones}]`
@@ -55,7 +55,10 @@ Junto al carrito hay un botón "Música". Al tocarlo se abre un panel para elegi
 - **Al elegir una plataforma** se abre su lista de éxitos del día. Quien prefiera otra copia el enlace de su lista o canción y lo pega en el campo del panel.
 - **Logos y colores por plataforma:** cada pestaña muestra el logo de su plataforma (`img/logo-spotify.webp`, `img/logo-apple-music.webp`, `img/logo-youtube-music.webp`). Al elegir una, los colores de la tienda cambian al color de esa marca: verde para Spotify, rojo para YouTube Music y rojo rosado para Apple Music. Se definen en `MARCA` (`script.js`): `h` es el tono, `s` la saturación y `l` la luminosidad del color de acento.
 - **Buscar en la plataforma:** abre el buscador oficial para encontrar la lista o canción y copiar su enlace.
-- **Listas de la tienda:** en `CONFIG.musica` (arriba de `script.js`) pega el enlace de tu lista de cada plataforma ("Compartir", "Copiar enlace"). Las tres pestañas aparecen siempre; las que no tengan enlace muestran "Pronto tendremos nuestra lista". Por defecto vienen listas de éxitos del día de ejemplo: Today's Top Hits (Spotify), Today's Hits (Apple Music) y The Hit List (YouTube Music); cámbialas por las tuyas cuando quieras.
+- **Listas de la tienda:** en `CONFIG.musica` (arriba de `script.js`) pega el enlace de tu lista de cada plataforma ("Compartir", "Copiar enlace"). Las tres pestañas aparecen siempre; las que no tengan enlace muestran "Pronto tendremos nuestra lista". Estas son las listas que trae la página en cada reproductor (cámbialas cuando quieras):
+  - **Spotify:** Today's Top Hits
+  - **Apple Music:** Today's Hits
+  - **YouTube Music:** Top 100 Songs Chile
 
 **Por qué no hay inicio de sesión ni biblioteca personal:** las plataformas no permiten mostrar su pantalla de acceso dentro de otra página, y conectar la biblioteca de cada visitante exige registrar una aplicación con cada una (Spotify limita las nuevas a 5 usuarios; Apple Music pide una cuenta de desarrollador de pago). La página nunca recibe correos ni contraseñas.
 

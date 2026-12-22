@@ -2,14 +2,14 @@
 // whatsapp: número con código de país y sin signos (ej. "56912345678")
 // instagram: usuario sin @ (ej. "mordisquitos.acaramelados")
 // logo: ruta de tu logo dentro de la carpeta img (ej. "img/logo.png")
-const CONFIG={whatsapp:"",instagram:"",logo:"",
+const CONFIG={whatsapp:"56940610276",instagram:"mordisquitos.acaramelados",logo:"",
 // musica: pega el enlace de tu lista (Compartir > Copiar enlace). Deja "" las plataformas que no uses.
 musica:{spotify:"https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",apple:"https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",youtube:"https://www.youtube.com/playlist?list=PL4fGSI1pDJn777t00zYu_BKjXHUdhkXH9",
 // titulo: cómo se llaman las listas de la tienda en el panel
 titulo:"Éxitos del día"}};
 
 const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString("es-CL"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const T={Navidad:"2026-12-22",Halloween:"2026-10-31"},LEAD=2;
+const T={Navidad:"2026-12-24",Halloween:"2026-10-31"},LEAD=2;
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const now=new Date(),today=iso(now),minD=iso(new Date(now.getTime()+LEAD*864e5)),fmt=d=>d.slice(8)+"/"+d.slice(5,7);
 // Sabores de Frac: n = nombre, img = foto, hc = paleta del holograma, t = descripción
@@ -156,8 +156,16 @@ function upd(){const p=cur,n=Math.max(1,Math.min(30,+$("#fq").value||1)),v=$("#f
 
 function add(l){l.key=JSON.stringify([l.id,l.v,l.w,l.xs,l.d]);const f=cart.find(c=>c.key==l.key);f?f.q+=l.q:cart.push(l);render();toast("Agregado al carrito")}
 
+const canales=()=>[["whatsapp","WhatsApp"],["instagram","Instagram"]].filter(([k])=>CONFIG[k]);
+const mensaje=()=>`¡Hola, Cristóbal! Soy ${order.nom} y quiero hacer este pedido (${order.no}):\n${order.txt}\n\n¡Quedo atento/a a tu respuesta!`;
+function enviar(){const c=document.querySelector("input[name=canal]:checked");if(!c)return;const m=mensaje();
+if(c.value=="whatsapp"){window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`,"_blank","noopener");return}
+if(navigator.clipboard)navigator.clipboard.writeText(m).then(()=>toast("Pedido copiado: pégalo en el chat"),()=>toast("No se pudo copiar: usa «Copiar pedido»"));
+const movil=/Android|iPhone|iPad/i.test(navigator.userAgent);
+window.open(movil?`https://ig.me/m/${CONFIG.instagram}`:`https://www.instagram.com/${CONFIG.instagram}/`,"_blank","noopener")}
+
 function drawer(){const D=$("#dw");
-if(step==2){D.innerHTML=`<h2 style="margin-top:0">¡Pedido listo!</h2><p>Número de pedido: <b>${order.no}</b></p><pre class="g">${esc(order.txt)}</pre><p class="mu">Para terminar, envía tu pedido y te confirmaremos el pago y el retiro.</p><div class="row">${CONFIG.whatsapp?`<a class="b lk" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero hacer este pedido ("+order.no+"):\n"+order.txt)}">Enviar por WhatsApp</a>`:""}${CONFIG.instagram?`<a class="b lk" target="_blank" rel="noopener" href="https://ig.me/m/${CONFIG.instagram}">Escribir por Instagram</a>`:""}<button class="b b2" data-a="copy">Copiar pedido</button><button class="b b2" data-a="done">Cerrar</button></div>`;return}
+if(step==2){D.innerHTML=`<h2 style="margin-top:0">¡Pedido listo!</h2><p>Número de pedido: <b>${order.no}</b></p><pre class="g">${esc(order.txt)}</pre><p><b>¡Gracias, ${esc(order.nom)}! Soy Cristóbal y atenderé tu pedido muy pronto.</b></p>${canales().length?`<p class="mu">Elige por dónde enviarme tu pedido:</p>${canales().map(([k,n],i)=>`<label class="xk"><input type="radio" name="canal" value="${k}"${i?"":" checked"}>${n}</label>`).join("")}${CONFIG.instagram?`<p class="mu">En Instagram el pedido se copia solo: pégalo en el chat y envíalo.</p>`:""}`:""}<div class="row">${canales().length?`<button class="b" data-a="enviar">Enviar mi pedido</button>`:""}<button class="b b2" data-a="copy">Copiar pedido</button><button class="b b2" data-a="done">Cerrar</button></div>`;return}
 const mixed=new Set(cart.map(l=>P[l.id].t)).size>1,tot=cart.reduce((s,l)=>s+calc(P[l.id],l.q,l.xs.length,l.v),0);
 const head=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${step?"Finalizar pedido":"Tu carrito"}</h2><button class="b b2" data-a="x2">Cerrar</button></div>`;
 if(!cart.length){D.innerHTML=head+`<p class="mu" style="margin-top:16px">Tu carrito está vacío. Agrega productos desde el catálogo.</p>`;return}
@@ -169,7 +177,7 @@ function send(){let ok=true;const n=$("#cn"),c=$("#cc");
 if(!ok)return;
 const pf=document.querySelector("input[name=pf]:checked"),tot=cart.reduce((s,l)=>s+calc(P[l.id],l.q,l.xs.length,l.v),0);
 const lines=cart.map(l=>{const p=P[l.id],o=[l.v,l.w,...l.xs].filter(Boolean).join(", ");return `• ${l.q} × ${p.n}${o?" ("+o+")":""}${l.d?" · entrega "+fmt(l.d):""} — ${money(calc(p,l.q,l.xs.length,l.v))}`});
-order={no:"MA-"+(1000+Math.floor(Math.random()*9000)),txt:`${lines.join("\n")}\nTotal: ${money(tot)}\nCliente: ${n.value.trim()} (${c.value.trim()})\nRetiro en la universidad${cart.some(l=>P[l.id].t=="e")?"\nRepostería: coordinar el lugar de entrega":""}${pf?"\n"+pf.value:""}${$("#cm").value.trim()?"\nComentarios: "+$("#cm").value.trim():""}`};
+order={nom:n.value.trim(),no:"MA-"+(1000+Math.floor(Math.random()*9000)),txt:`${lines.join("\n")}\nTotal: ${money(tot)}\nCliente: ${n.value.trim()} (${c.value.trim()})\nRetiro en la universidad${cart.some(l=>P[l.id].t=="e")?"\nRepostería: coordinar el lugar de entrega":""}${pf?"\n"+pf.value:""}${$("#cm").value.trim()?"\nComentarios: "+$("#cm").value.trim():""}`};
 cart=[];step=2;render();drawer()}
 
 document.addEventListener("click",e=>{
@@ -197,6 +205,7 @@ else if(a=="del"){if(t.dataset.c){cart.splice(i,1);render();drawer()}else{t.data
 else if(a=="next"){step=1;drawer()}
 else if(a=="back"){step=0;drawer()}
 else if(a=="send")send();
+else if(a=="enviar")enviar();
 else if(a=="copy"){navigator.clipboard?navigator.clipboard.writeText(order.txt).then(()=>toast("Pedido copiado"),()=>toast("No se pudo copiar")):toast("No se pudo copiar")}
 else if(a=="done"){step=0;hide("#o2")}});
 document.addEventListener("input",e=>{if(e.target.id=="q"){q=e.target.value.toLowerCase().trim();render()}if(e.target.closest("#md"))upd()});
