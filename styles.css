@@ -249,3 +249,38 @@ body,header.main,.b,.ch,.eb,.pr,.tot,.em{transition:background-color .9s,color .
 .sb.on{border-color:var(--ac);background:var(--sf);box-shadow:0 0 0 2px var(--sf)}
 .sb:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .pv.ph img{transition:opacity .18s}.pv.ph img.fd{opacity:0}
+
+/* Pizarra con frase */
+#pizarra{text-align:center}
+.pz{position:relative;max-width:820px;margin:0 auto;aspect-ratio:1077/732;container-type:inline-size}
+.pz img.pz-f{width:100%;height:100%;display:block;pointer-events:none}
+.pz blockquote{position:absolute;inset:19% 13% 19.3%;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font:600 4.9cqw/1.45 "Cursiva Pizarra",cursive;color:#FFF8F0;text-shadow:0 0 2px rgba(255,248,240,.45)}
+.pz-l{display:block;white-space:nowrap;font-style:normal}
+.pz cite.pz-l{margin-top:2cqw;font-size:3.6cqw;color:#FBE4EE}
+.pz-t{position:absolute;left:0;top:0;width:9%;opacity:0;pointer-events:none;translate:-5% -5%}
+@font-face{font-family:"Cursiva Pizarra";src:url(img/cursiva.woff2) format("woff2");font-weight:600}
+
+.pz{max-width:1100px;aspect-ratio:1557/637}
+.pz picture{display:contents}
+.pz blockquote{inset:21.7% 30% 22% 12%;align-items:flex-start;text-align:left;font-size:3.3cqw;text-shadow:0 0 6px rgba(255,217,138,.55)}
+.pz cite.pz-l{font-size:2.5cqw;margin:1cqw 0 0 6cqw}
+.pz-m{position:absolute;right:11.5%;bottom:22.5%;height:54%}
+.pz-t{width:6%}
+.pz-e{animation:brillo 1.6s ease-in-out infinite alternate}
+.pz-b{position:absolute;pointer-events:none;color:#FFD98A;text-shadow:0 0 8px #FFD98A;line-height:1;animation:chispa 1.2s ease-out forwards}
+@keyframes chispa{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.1) rotate(120deg)}}
+@keyframes brillo{to{opacity:.35}}
+@media(max-width:600px){.pz{aspect-ratio:1077/732}.pz blockquote{inset:21% 15% 34% 15%;font-size:4.8cqw}.pz cite.pz-l{font-size:3.6cqw}.pz-m{right:15%;bottom:20%;height:21%}}
+@media(prefers-reduced-motion:reduce){.pz-e{animation:none}}
+.pz-m{right:9.5%;bottom:22.5%;height:55%}
+@media(max-width:600px){.pz-m{right:14%;bottom:19%;height:19%}}
+@font-face{font-family:"Imprenta Tiza";src:url(img/imprenta-tiza.woff2) format("woff2");font-weight:700}
+.pz-i{position:absolute;inset:0;pointer-events:none;color:#FFF8F0;opacity:.75;font-size:2.4cqw;line-height:1}
+.pz-i span{position:absolute;text-shadow:1px 1px 1px rgba(255,248,240,.5)}
+.pz-i span:nth-child(3n+2){color:#F4A9C4}.pz-i span:nth-child(3n){color:#FFD98A}
+.pz-m{right:9.5%;bottom:21.5%;height:57%}
+@media(max-width:600px){.pz-m{right:14%;bottom:19%;height:20%}.pz-i{font-size:3.4cqw}}
+.pz-m.dibuja .trazo{stroke-dasharray:1 2;animation:trazar .9s ease-in-out both}
+.pz-m.dibuja text{animation:aparecer .8s ease both}
+@keyframes trazar{0%{stroke-dashoffset:1;opacity:0;fill-opacity:0}3%{opacity:1}70%{fill-opacity:0}100%{stroke-dashoffset:0;opacity:1;fill-opacity:1}}
+@keyframes aparecer{from{opacity:0}}
